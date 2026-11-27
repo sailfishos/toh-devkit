@@ -1,0 +1,15 @@
+# Generated files: collapsed in GitHub's diffs and left out of the language statistics.
+board/output/** linguist-generated=true
+board/board.json linguist-generated=true
+board/mech/cover.step linguist-generated=true
+board/mech/cover.stl linguist-generated=true
+LICENSES/THIRD-PARTY.txt linguist-generated=true
+software/host/Cargo.lock linguist-generated=true
+software/firmware/Cargo.lock linguist-generated=true
+# Vendored third-party code.
+software/host/vendor/** linguist-vendored=true
+# Binary outputs: no text diffs.
+*.zip binary
+*.png binary
+*.pdf binary
+*.uf2 binary

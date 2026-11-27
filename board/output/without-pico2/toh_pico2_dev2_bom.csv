@@ -1,0 +1,25 @@
+Refs,Value,Footprint,MPN,Manufacturer,LCSC Part #,Qty
+"C5,C6",1uF,Capacitor_SMD:C_0603_1608Metric,,,C15849,2
+C7,10uF,Capacitor_SMD:C_0805_2012Metric,,,C15850,1
+C8,22uF,Capacitor_SMD:C_0805_2012Metric,,,C45783,1
+D1,SS34,Diode_SMD:D_SMA,SS34,,C8678,1
+D2,red,LED_SMD:LED_0603_1608Metric,KT-0603R,,C2286,1
+"D3,D4,D5,D6",ESD5Z5.0,toh_pico2_dev2:D_SOD-523_NoSilk,ESD5Z5.0,,C475685,4
+J1,SWD,Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical,BM03B-SRSS-TB,JST,C160389,1
+J2,3V3 / GND / VSYS,Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Right,,,C46635839,1
+J3,Qwiic,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,SM04B-SRSS-TB,JST,C160404,1
+J5,Pico pins 1-10,toh_pico2_dev2:PinSocket_1x10_P2.54mm_Vertical_SMD_Butted,,,C46635846,1
+J6,Pico pins 11-20,toh_pico2_dev2:PinSocket_1x10_P2.54mm_Vertical_SMD_Butted,,,C46635846,1
+J7,GND / GP27 / GP26,toh_pico2_dev2:PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Right_NoSilk,,,C46635839,1
+L1,2.2uH,toh_pico2_dev2:L_4.0x4.0_H2.0_SMNR4020,SMNR4020-2.2UH,,C135262,1
+Q1,AO3400A,Package_TO_SOT_SMD:SOT-23,AO3400A,,C20917,1
+R20,10k 1%,toh_pico2_dev2:R_0603_1608Metric_NoSilk,,,C25804,1
+"R21,R22",2.7k 1%,Resistor_SMD:R_0603_1608Metric,,,C13167,2
+"R23,R24,R26",10k,Resistor_SMD:R_0603_1608Metric,,,C25804,3
+R25,1k,Resistor_SMD:R_0603_1608Metric,,,C21190,1
+R28,150k 1%,toh_pico2_dev2:R_0603_1608Metric_NoSilk,,,C22807,1
+R29,33k 1%,Resistor_SMD:R_0603_1608Metric,,,C4216,1
+"SW1,SW2",TS-1109S-C-H,toh_pico2_dev2:SW_Push_4.5x4.5mm_H7mm_SMD_TS-1109S,TS-1109S-C-H,XKB Connection,C318908,2
+U5,FT24C16A-KLR-T,Package_TO_SOT_SMD:SOT-23-5,FT24C16A-KLR-T,FMD (Fremont Micro Devices),C5263774,1
+U6,XC6206P332MR,Package_TO_SOT_SMD:SOT-23-3,XC6206P332MR-G,Torex,C5446,1
+U7,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,TLV62569DBVR,Texas Instruments,C141836,1

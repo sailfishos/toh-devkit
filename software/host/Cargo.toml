@@ -1,0 +1,19 @@
+# Host side of The Other Half devkit's template:
+#   toh-client     talk to a TOH over I2C: the template protocol, the real
+#                  bus lent by Symbiosis, and the Bus trait
+#   toh-virtual    the virtual TOH: the cover's firmware in an RP2350 emulator
+#   toh-templated  the template TOH service (D-Bus) and toh-template-ctl
+[workspace]
+members = ["toh-client", "toh-virtual", "toh-templated"]
+# The vendored emulator is a dependency, not a member (its own tests need ROMs
+# that are not copied here).
+exclude = ["vendor"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+# The vendored emulator needs Rust 1.88 or later.
+rust-version = "1.88"
+license = "BSD-3-Clause"
+publish = false

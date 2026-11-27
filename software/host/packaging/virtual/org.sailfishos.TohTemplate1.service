@@ -1,0 +1,7 @@
+# toh-templated-virtual: start the service when an app calls it, so the
+# virtual TOH works without a cover attached (Symbiosis starts it otherwise).
+[D-BUS Service]
+Name=org.sailfishos.TohTemplate1
+Exec=/bin/false
+User=root
+SystemdService=toh-templated.service

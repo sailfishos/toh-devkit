@@ -1,0 +1,11 @@
+accepted = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "MIT",
+    "Unicode-3.0",
+]
+targets = [
+    "thumbv8m.main-none-eabihf",
+]
+ignore-dev-dependencies = true
+private = { ignore = true }

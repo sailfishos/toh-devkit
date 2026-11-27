@@ -1,0 +1,4 @@
+# -*- mode: sh -*-
+# x-sailjail-description = The Other Half devkit template service
+# x-sailjail-long-description = Talk to the cover through the template TOH service
+dbus-system.talk org.sailfishos.TohTemplate1

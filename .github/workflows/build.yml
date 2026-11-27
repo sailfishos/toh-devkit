@@ -1,0 +1,47 @@
+# Builds the firmware, tests the host crates, runs the virtual-cover demo and packages the
+# phone RPMs (software/scripts/ci.sh). On a tag, the release job puts the UF2 and the release
+# RPMs (not the development package, toh-templated-virtual) into a GitHub release.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: software
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build, test, package
+        run: scripts/ci.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: toh-template
+          path: |
+            software/firmware/dist/toh-template.uf2
+            software/firmware/dist/toh-template.bin
+            software/dist/rpm/*.rpm
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only this job, only on a tag: attach the built files to the release
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: toh-template
+          path: dist
+      - name: Leave out the development package
+        run: rm -f dist/dist/rpm/toh-templated-virtual-*.rpm dist/software/dist/rpm/toh-templated-virtual-*.rpm; find dist -type f
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/**/toh-template.uf2
+            dist/**/*.rpm

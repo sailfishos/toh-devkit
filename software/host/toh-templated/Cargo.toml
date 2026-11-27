@@ -1,0 +1,29 @@
+[package]
+name = "toh-templated"
+description = "Template TOH service (D-Bus) and command-line tool for The Other Half devkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "toh-templated"
+path = "src/main.rs"
+
+[[bin]]
+name = "toh-template-ctl"
+path = "src/bin/toh-template-ctl.rs"
+
+[dependencies]
+argh = "0.1.13"
+tokio = { version = "1.52.3", features = ["full"] }
+zbus = { version = "4.4.0", default-features = false, features = ["tokio"] }
+toh-client = { path = "../toh-client", features = ["symbiosis"] }
+toh-virtual = { path = "../toh-virtual", optional = true }
+
+[features]
+# Development builds only: the service can run a virtual TOH (the cover's
+# firmware in an emulator) instead of the real one. Never ship this in a
+# release package: it lets a caller replace the cover the service talks to.
+virtual-toh = ["dep:toh-virtual"]

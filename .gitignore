@@ -1,0 +1,13 @@
+.DS_Store
+# KiCad per-user / transient files
+*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+# generator scratch (tools, best_drc.rpt)
+board/generator/.work/
+__pycache__/
+# build output
+target/
+software/dist/

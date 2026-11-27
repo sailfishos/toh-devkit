@@ -1,0 +1,19 @@
+[package]
+name = "toh-virtual"
+description = "The virtual TOH: a cover's Pico 2 firmware running in an RP2350 emulator, as a toh-client Bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+toh-client = { path = "../toh-client" }
+# The RP2350 emulator (picoem, MIT OR Apache-2.0), vendored in ../vendor with
+# small changes: see ../vendor/VENDOR.md.
+rp2350-emu = { path = "../vendor/rp2350-emu" }
+
+# Symbiosis's own descriptor parser, to check the template's identity the way
+# the phone does (Linux only; pinned to the commit the tests were written against).
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+symbiosis = { git = "https://github.com/sailfishos/symbiosis.git", rev = "3ddc5771472212c833784ef258621455fdfe3ab0" }

@@ -1,0 +1,27 @@
+---
+# Symbiosis's config for the template cover (the template firmware's
+# descriptor: vendor 0x0000, JP2601's development ID; product 0x0001).
+# A cover of your own gets its own vendor / product directory.
+override:
+  vendor-name: The Other Half devkit
+  product-name: Template TOH
+# Programs allowed to borrow the TOH's I2C bus from Symbiosis (root may too,
+# e.g. `devel-su toh-template-ctl info`). Only the release service: the
+# development package (toh-templated-virtual) adds its own binary in
+# 20-development.yaml, which Symbiosis reads after this file and adds to it.
+access:
+  i2c-dev:
+    - /usr/libexec/toh/toh-templated
+# The addresses the service talks to. The phone's I3C-backed bus refuses an
+# address that is not registered ("No such file or directory"), and Symbiosis
+# removes the device it used for reading the descriptor.
+#   0x58: the template firmware's command target
+# The TOH memory (U5, 0x50) isn't listed: the release service never needs it,
+# and leaving it out keeps the cover's descriptor out of the service's reach.
+# The development package adds it, for `toh-template-ctl memory`.
+devices:
+  - address: 0x58
+# Start the service while this cover is attached.
+system-unit:
+  type: service
+  service-name: toh-templated.service

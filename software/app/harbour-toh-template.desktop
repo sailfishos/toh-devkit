@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Name=TOH template
+Icon=icon-m-developer-mode
+Exec=sailfish-qml harbour-toh-template
+
+[X-Sailjail]
+OrganizationName=org.sailfishos
+ApplicationName=TohTemplate
+Permissions=TohTemplate

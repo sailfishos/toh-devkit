@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "toh_pico2_dev2")(type "KiCad")(uri "${KIPRJMOD}/lib/toh_pico2_dev2.pretty")(options "")(descr "TOH project footprints"))
+)

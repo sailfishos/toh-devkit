@@ -1,0 +1,23 @@
+[Unit]
+Description=The Other Half devkit template service
+After=symbiosis.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/toh/toh-templated
+Restart=on-failure
+RestartSec=2
+# The service only talks D-Bus and the I2C device Symbiosis lends it: keep it
+# away from everything else. (It runs as root because Symbiosis lends the bus to
+# root's processes; a cover for sale should check whether its service can run
+# as a dedicated user instead.)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictRealtime=yes
+LockPersonality=yes

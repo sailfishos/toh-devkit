@@ -1,0 +1,1810 @@
+{
+  "schema": "toh-board-info/1",
+  "generated_by": "board/generator/gen_boardinfo.py (from design.py and the routed board); do not edit. Paths in it are from the repository root",
+  "board": {
+    "name": "The Other Half devkit",
+    "working_name": "toh-pico2-dev2",
+    "revision": "PICO-DEV2-1",
+    "description": "The Other Half (TOH) developer board for the Jolla Phone (2026, JP2601): a Raspberry Pi Pico 2 on a PCB that screws onto the phone's back, with the phone's TOH interface, ID memory, ESD protection and female headers",
+    "phone": "Jolla Phone (2026), JP2601 TOH interface (https://docs.sailfishos.org/Develop/Hardware/JP2601-TOH/)",
+    "coordinates": "mm, TOH coordinates: origin at the phone back's top-left corner, x right, y down, seen from the back of the phone (the side the board sits on); the board's top side faces away from the phone",
+    "outline_mm": [
+      [
+        2.95,
+        84.15
+      ],
+      [
+        73.0,
+        154.05
+      ]
+    ],
+    "holes": [
+      {
+        "ref": "MH1",
+        "at_mm": [
+          7.5,
+          133.45
+        ],
+        "drill_mm": 1.6,
+        "use": "M1.4 screw into the phone's insert"
+      },
+      {
+        "ref": "MH2",
+        "at_mm": [
+          70.45,
+          148.9
+        ],
+        "drill_mm": 1.6,
+        "use": "M1.4 screw into the phone's insert"
+      },
+      {
+        "ref": "TH1",
+        "at_mm": [
+          4.6,
+          132.2
+        ],
+        "drill_mm": 1.152,
+        "use": "JLC tooling hole (no screw)"
+      },
+      {
+        "ref": "TH2",
+        "at_mm": [
+          67.6,
+          148.9
+        ],
+        "drill_mm": 1.152,
+        "use": "JLC tooling hole (no screw)"
+      },
+      {
+        "ref": "TH3",
+        "at_mm": [
+          4.8,
+          89.2
+        ],
+        "drill_mm": 1.152,
+        "use": "JLC tooling hole (no screw)"
+      }
+    ],
+    "thickness_mm": 1.0,
+    "layers": 2,
+    "bottom_layer": "GND only on the main board (the phone's battery plate touches it); nothing may be added on the bottom",
+    "fixing": "two M1.4 x 3 mm screws, in the kit (3 mm at most: the board is 1.0 mm and the inserts 2 mm deep), through MH1 and MH2 into the phone's two bottom screw inserts; no cover in the kit (board/mech/ has a 3D-printable cover design to adapt)",
+    "height_limit_mm": "none without a cover; under the optional cover's plate (board/mech/): 3.8 mm, and the 8.5 mm headers poke through windows in it"
+  },
+  "mcu": {
+    "module": "Raspberry Pi Pico 2 (RP2350A, 4 MB flash, on-module 3.3 V buck regulator)",
+    "fitted": "optional: hand-soldered by its castellated edge, factory-assembled (with-pico kit), or left off (then wire any MCU to the Pico footprint's pads 23 GND, 25 INT_DRV, 26 SDA, 27 SCL, and VSYS from J2)",
+    "orientation": "USB end at the board's right edge (the receptacle overhangs it); pins 1-20 along its north side, 21-40 south",
+    "pins": [
+      {
+        "pin": 1,
+        "function": "GP0",
+        "net": "GP0",
+        "at_mm": [
+          69.53,
+          98.46
+        ]
+      },
+      {
+        "pin": 2,
+        "function": "GP1",
+        "net": "GP1",
+        "at_mm": [
+          66.99,
+          98.46
+        ]
+      },
+      {
+        "pin": 3,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          64.45,
+          98.46
+        ]
+      },
+      {
+        "pin": 4,
+        "function": "GP2",
+        "net": "GP2",
+        "at_mm": [
+          61.91,
+          98.46
+        ]
+      },
+      {
+        "pin": 5,
+        "function": "GP3",
+        "net": "GP3",
+        "at_mm": [
+          59.37,
+          98.46
+        ]
+      },
+      {
+        "pin": 6,
+        "function": "GP4",
+        "net": "GP4",
+        "at_mm": [
+          56.83,
+          98.46
+        ]
+      },
+      {
+        "pin": 7,
+        "function": "GP5",
+        "net": "GP5",
+        "at_mm": [
+          54.29,
+          98.46
+        ]
+      },
+      {
+        "pin": 8,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          51.75,
+          98.46
+        ]
+      },
+      {
+        "pin": 9,
+        "function": "GP6",
+        "net": "GP6",
+        "at_mm": [
+          49.21,
+          98.46
+        ]
+      },
+      {
+        "pin": 10,
+        "function": "GP7",
+        "net": "GP7",
+        "at_mm": [
+          46.67,
+          98.46
+        ]
+      },
+      {
+        "pin": 11,
+        "function": "GP8",
+        "net": "GP8",
+        "at_mm": [
+          44.13,
+          98.46
+        ]
+      },
+      {
+        "pin": 12,
+        "function": "GP9",
+        "net": "GP9",
+        "at_mm": [
+          41.59,
+          98.46
+        ]
+      },
+      {
+        "pin": 13,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          39.05,
+          98.46
+        ]
+      },
+      {
+        "pin": 14,
+        "function": "GP10",
+        "net": "GP10",
+        "at_mm": [
+          36.51,
+          98.46
+        ]
+      },
+      {
+        "pin": 15,
+        "function": "GP11",
+        "net": "GP11",
+        "at_mm": [
+          33.97,
+          98.46
+        ]
+      },
+      {
+        "pin": 16,
+        "function": "GP12",
+        "net": "GP12",
+        "at_mm": [
+          31.43,
+          98.46
+        ]
+      },
+      {
+        "pin": 17,
+        "function": "GP13",
+        "net": "GP13",
+        "at_mm": [
+          28.89,
+          98.46
+        ]
+      },
+      {
+        "pin": 18,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          26.35,
+          98.46
+        ]
+      },
+      {
+        "pin": 19,
+        "function": "GP14",
+        "net": "GP14",
+        "at_mm": [
+          23.81,
+          98.46
+        ]
+      },
+      {
+        "pin": 20,
+        "function": "GP15",
+        "net": "GP15",
+        "at_mm": [
+          21.27,
+          98.46
+        ]
+      },
+      {
+        "pin": 21,
+        "function": "GP16",
+        "net": "GP16",
+        "at_mm": [
+          21.27,
+          119.79
+        ]
+      },
+      {
+        "pin": 22,
+        "function": "GP17",
+        "net": null,
+        "at_mm": [
+          23.81,
+          119.79
+        ]
+      },
+      {
+        "pin": 23,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          26.35,
+          119.79
+        ]
+      },
+      {
+        "pin": 24,
+        "function": "GP18",
+        "net": "GP18",
+        "at_mm": [
+          28.89,
+          119.79
+        ]
+      },
+      {
+        "pin": 25,
+        "function": "GP19",
+        "net": "INT_DRV",
+        "at_mm": [
+          31.43,
+          119.79
+        ]
+      },
+      {
+        "pin": 26,
+        "function": "GP20",
+        "net": "I2C_SDA",
+        "at_mm": [
+          33.97,
+          119.79
+        ]
+      },
+      {
+        "pin": 27,
+        "function": "GP21",
+        "net": "I2C_SCL",
+        "at_mm": [
+          36.51,
+          119.79
+        ]
+      },
+      {
+        "pin": 28,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          39.05,
+          119.79
+        ]
+      },
+      {
+        "pin": 29,
+        "function": "GP22",
+        "net": null,
+        "at_mm": [
+          41.59,
+          119.79
+        ]
+      },
+      {
+        "pin": 30,
+        "function": "RUN",
+        "net": "RUN",
+        "at_mm": [
+          44.13,
+          119.79
+        ]
+      },
+      {
+        "pin": 31,
+        "function": "GP26/ADC0",
+        "net": "GP26",
+        "at_mm": [
+          46.67,
+          119.79
+        ]
+      },
+      {
+        "pin": 32,
+        "function": "GP27/ADC1",
+        "net": "GP27",
+        "at_mm": [
+          49.21,
+          119.79
+        ]
+      },
+      {
+        "pin": 33,
+        "function": "AGND",
+        "net": "GND",
+        "at_mm": [
+          51.75,
+          119.79
+        ]
+      },
+      {
+        "pin": 34,
+        "function": "GP28/ADC2",
+        "net": "P5V_SENSE",
+        "at_mm": [
+          54.29,
+          119.79
+        ]
+      },
+      {
+        "pin": 35,
+        "function": "ADC_VREF",
+        "net": null,
+        "at_mm": [
+          56.83,
+          119.79
+        ]
+      },
+      {
+        "pin": 36,
+        "function": "3V3(OUT)",
+        "net": null,
+        "at_mm": [
+          59.37,
+          119.79
+        ]
+      },
+      {
+        "pin": 37,
+        "function": "3V3_EN",
+        "net": null,
+        "at_mm": [
+          61.91,
+          119.79
+        ]
+      },
+      {
+        "pin": 38,
+        "function": "GND",
+        "net": "GND",
+        "at_mm": [
+          64.45,
+          119.79
+        ]
+      },
+      {
+        "pin": 39,
+        "function": "VSYS",
+        "net": "VSYS",
+        "at_mm": [
+          66.99,
+          119.79
+        ]
+      },
+      {
+        "pin": 40,
+        "function": "VBUS",
+        "net": null,
+        "at_mm": [
+          69.53,
+          119.79
+        ]
+      }
+    ],
+    "debug_pads": {
+      "SWCLK": "J1 pin 1",
+      "GND": "J1 pin 2",
+      "SWDIO": "J1 pin 3"
+    },
+    "flashing": "USB: plug in, hold BOOTSEL, tap reset (SW2), let go of BOOTSEL, copy a .uf2 to the RP2350 drive; or SWD on J1",
+    "logic_level": "3.3 V"
+  },
+  "gpio": [
+    {
+      "gpio": 0,
+      "pico_pin": 1,
+      "pico_pad_mm": [
+        69.53,
+        98.46
+      ],
+      "header": [
+        "J5 pin 1"
+      ],
+      "access": [
+        "J5 pin 1"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 RX",
+        "uart": "UART0 TX",
+        "i2c": "I2C0 SDA (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 0 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 1,
+      "pico_pin": 2,
+      "pico_pad_mm": [
+        66.99,
+        98.46
+      ],
+      "header": [
+        "J5 pin 2"
+      ],
+      "access": [
+        "J5 pin 2"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 CSn",
+        "uart": "UART0 RX",
+        "i2c": "I2C0 SCL (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 0 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 2,
+      "pico_pin": 4,
+      "pico_pad_mm": [
+        61.91,
+        98.46
+      ],
+      "header": [
+        "J5 pin 4"
+      ],
+      "access": [
+        "J5 pin 4"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 SCK",
+        "uart": "UART0 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 1 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 3,
+      "pico_pin": 5,
+      "pico_pad_mm": [
+        59.37,
+        98.46
+      ],
+      "header": [
+        "J5 pin 5"
+      ],
+      "access": [
+        "J5 pin 5"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 TX",
+        "uart": "UART0 RTS",
+        "i2c": "I2C1 SCL",
+        "pwm": "PWM slice 1 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 4,
+      "pico_pin": 6,
+      "pico_pad_mm": [
+        56.83,
+        98.46
+      ],
+      "header": [
+        "J5 pin 6"
+      ],
+      "access": [
+        "J5 pin 6"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 RX",
+        "uart": "UART1 TX",
+        "i2c": "I2C0 SDA (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 2 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 5,
+      "pico_pin": 7,
+      "pico_pad_mm": [
+        54.29,
+        98.46
+      ],
+      "header": [
+        "J5 pin 7"
+      ],
+      "access": [
+        "J5 pin 7"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 CSn",
+        "uart": "UART1 RX",
+        "i2c": "I2C0 SCL (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 2 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 6,
+      "pico_pin": 9,
+      "pico_pad_mm": [
+        49.21,
+        98.46
+      ],
+      "header": [
+        "J5 pin 9"
+      ],
+      "access": [
+        "J5 pin 9"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 SCK",
+        "uart": "UART1 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 3 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 7,
+      "pico_pin": 10,
+      "pico_pad_mm": [
+        46.67,
+        98.46
+      ],
+      "header": [
+        "J5 pin 10"
+      ],
+      "access": [
+        "J5 pin 10"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 TX",
+        "uart": "UART1 RTS",
+        "i2c": "I2C1 SCL",
+        "pwm": "PWM slice 3 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 8,
+      "pico_pin": 11,
+      "pico_pad_mm": [
+        44.13,
+        98.46
+      ],
+      "header": [
+        "J6 pin 1"
+      ],
+      "access": [
+        "J6 pin 1"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 RX",
+        "uart": "UART1 TX",
+        "i2c": "I2C0 SDA (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 4 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 9,
+      "pico_pin": 12,
+      "pico_pad_mm": [
+        41.59,
+        98.46
+      ],
+      "header": [
+        "J6 pin 2"
+      ],
+      "access": [
+        "J6 pin 2"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 CSn",
+        "uart": "UART1 RX",
+        "i2c": "I2C0 SCL (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 4 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 10,
+      "pico_pin": 14,
+      "pico_pad_mm": [
+        36.51,
+        98.46
+      ],
+      "header": [
+        "J6 pin 4"
+      ],
+      "access": [
+        "J6 pin 4"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 SCK",
+        "uart": "UART1 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 5 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 11,
+      "pico_pin": 15,
+      "pico_pad_mm": [
+        33.97,
+        98.46
+      ],
+      "header": [
+        "J6 pin 5"
+      ],
+      "access": [
+        "J6 pin 5"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 TX",
+        "uart": "UART1 RTS",
+        "i2c": "I2C1 SCL",
+        "pwm": "PWM slice 5 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 12,
+      "pico_pin": 16,
+      "pico_pad_mm": [
+        31.43,
+        98.46
+      ],
+      "header": [
+        "J6 pin 6"
+      ],
+      "access": [
+        "J6 pin 6"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 RX",
+        "uart": "UART0 TX",
+        "i2c": "I2C0 SDA (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 6 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 13,
+      "pico_pin": 17,
+      "pico_pad_mm": [
+        28.89,
+        98.46
+      ],
+      "header": [
+        "J6 pin 7"
+      ],
+      "access": [
+        "J6 pin 7"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 CSn",
+        "uart": "UART0 RX",
+        "i2c": "I2C0 SCL (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 6 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 14,
+      "pico_pin": 19,
+      "pico_pad_mm": [
+        23.81,
+        98.46
+      ],
+      "header": [
+        "J6 pin 9"
+      ],
+      "access": [
+        "J6 pin 9"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 SCK",
+        "uart": "UART0 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 7 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 15,
+      "pico_pin": 20,
+      "pico_pad_mm": [
+        21.27,
+        98.46
+      ],
+      "header": [
+        "J6 pin 10"
+      ],
+      "access": [
+        "J6 pin 10"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 TX",
+        "uart": "UART0 RTS",
+        "i2c": "I2C1 SCL",
+        "pwm": "PWM slice 7 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 16,
+      "pico_pin": 21,
+      "pico_pad_mm": [
+        21.27,
+        119.79
+      ],
+      "header": [],
+      "access": [
+        "only the Pico's own pad 21 (south row): solder a wire to its outer end"
+      ],
+      "kit_use": "the board's button SW1 (see board_ui)",
+      "board_ui": "on-board button SW1 to GND: use the internal pull-up, pressed reads low",
+      "template_use": "the template firmware's button (event 0x01 on a press)",
+      "functions": {
+        "spi": "SPI0 RX",
+        "uart": "UART0 TX",
+        "i2c": "I2C0 SDA (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 0 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": false
+    },
+    {
+      "gpio": 17,
+      "pico_pin": 22,
+      "pico_pad_mm": [
+        23.81,
+        119.79
+      ],
+      "header": [],
+      "access": [
+        "only the Pico's own pad 22 (south row): solder a wire to its outer end"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 CSn",
+        "uart": "UART0 RX",
+        "i2c": "I2C0 SCL (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 0 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 18,
+      "pico_pin": 24,
+      "pico_pad_mm": [
+        28.89,
+        119.79
+      ],
+      "header": [],
+      "access": [
+        "only the Pico's own pad 24 (south row): solder a wire to its outer end"
+      ],
+      "kit_use": "the board's LED D2 (see board_ui)",
+      "board_ui": "on-board LED D2 (red) through R25 1k to GND: drive high to light it (~1.3 mA)",
+      "template_use": "the template firmware's LED (command 0x03 lights D2 and the Pico's own LED)",
+      "functions": {
+        "spi": "SPI0 SCK",
+        "uart": "UART0 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 1 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": false
+    },
+    {
+      "gpio": 19,
+      "pico_pin": 25,
+      "pico_pad_mm": [
+        31.43,
+        119.79
+      ],
+      "header": [],
+      "access": [
+        "only the Pico's own pad 25 (south row): solder a wire to its outer end"
+      ],
+      "kit_use": "INT_DRV: Q1's gate, open-drain. Drive LOW = INT asserted; released (input, no pulls) = INT released: R26 holds the gate high from U6's 3.3 V (on the phone's 5 V only). Never drive it HIGH: through R26 that back-feeds U6 / U5 and the phone's 5 V pin while its 5 V is off. Assert INT only after the phone has allowed it (the template: command 0x06).",
+      "board_ui": null,
+      "template_use": "the template raises INT (drives GP19 low) for a pending event, only after the phone's command 0x06 INT 1",
+      "functions": {
+        "spi": "SPI0 TX",
+        "uart": "UART0 RTS",
+        "i2c": "I2C1 SCL",
+        "pwm": "PWM slice 1 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": false
+    },
+    {
+      "gpio": 20,
+      "pico_pin": 26,
+      "pico_pad_mm": [
+        33.97,
+        119.79
+      ],
+      "header": [
+        "J3 pin 3"
+      ],
+      "access": [
+        "J3 pin 3"
+      ],
+      "kit_use": "I2C0 SDA: the phone's TOH bus (the Pico is a target at 0x58; never a controller)",
+      "board_ui": null,
+      "template_use": "the template's I2C target at 0x58",
+      "functions": {
+        "spi": "SPI0 RX",
+        "uart": "UART1 TX",
+        "i2c": "I2C0 SDA",
+        "pwm": "PWM slice 2 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": false
+    },
+    {
+      "gpio": 21,
+      "pico_pin": 27,
+      "pico_pad_mm": [
+        36.51,
+        119.79
+      ],
+      "header": [
+        "J3 pin 4"
+      ],
+      "access": [
+        "J3 pin 4"
+      ],
+      "kit_use": "I2C0 SCL: the phone's TOH bus",
+      "board_ui": null,
+      "template_use": "as GP20",
+      "functions": {
+        "spi": "SPI0 CSn",
+        "uart": "UART1 RX",
+        "i2c": "I2C0 SCL",
+        "pwm": "PWM slice 2 channel B",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": false
+    },
+    {
+      "gpio": 22,
+      "pico_pin": 29,
+      "pico_pad_mm": [
+        41.59,
+        119.79
+      ],
+      "header": [],
+      "access": [
+        "only the Pico's own pad 29 (south row): solder a wire to its outer end"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI0 SCK",
+        "uart": "UART1 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 3 channel A",
+        "pio": true
+      },
+      "adc": null,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 26,
+      "pico_pin": 31,
+      "pico_pad_mm": [
+        46.67,
+        119.79
+      ],
+      "header": [
+        "J7 pin 3"
+      ],
+      "access": [
+        "J7 pin 3"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 SCK",
+        "uart": "UART1 CTS",
+        "i2c": "I2C1 SDA",
+        "pwm": "PWM slice 5 channel A",
+        "pio": true,
+        "adc": "ADC0"
+      },
+      "adc": 0,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 27,
+      "pico_pin": 32,
+      "pico_pad_mm": [
+        49.21,
+        119.79
+      ],
+      "header": [
+        "J7 pin 2"
+      ],
+      "access": [
+        "J7 pin 2"
+      ],
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": {
+        "spi": "SPI1 TX",
+        "uart": "UART1 RTS",
+        "i2c": "I2C1 SCL",
+        "pwm": "PWM slice 5 channel B",
+        "pio": true,
+        "adc": "ADC1"
+      },
+      "adc": 1,
+      "module_internal": null,
+      "free": true
+    },
+    {
+      "gpio": 28,
+      "pico_pin": 34,
+      "pico_pad_mm": [
+        54.29,
+        119.79
+      ],
+      "header": [],
+      "access": [
+        "only the Pico's own pad 34 (south row): solder a wire to its outer end"
+      ],
+      "kit_use": "P5V_SENSE (ADC2): ~2.5 V while the phone supplies 5 V (R23/R24 10k/10k divider), 0 V on USB alone",
+      "board_ui": null,
+      "template_use": "the template reads it (READ) and raises INT only while it's high",
+      "functions": {
+        "spi": "SPI1 RX",
+        "uart": "UART0 TX",
+        "i2c": "I2C0 SDA (not available: I2C0 is the phone's bus)",
+        "pwm": "PWM slice 6 channel A",
+        "pio": true,
+        "adc": "ADC2"
+      },
+      "adc": 2,
+      "module_internal": null,
+      "free": false
+    },
+    {
+      "gpio": 23,
+      "pico_pin": null,
+      "pico_pad_mm": null,
+      "header": [],
+      "access": "on the Pico module only (no pad)",
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": [],
+      "adc": null,
+      "module_internal": "SMPS power-save control (on the module)",
+      "free": false
+    },
+    {
+      "gpio": 24,
+      "pico_pin": null,
+      "pico_pad_mm": null,
+      "header": [],
+      "access": "on the Pico module only (no pad)",
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": [],
+      "adc": null,
+      "module_internal": "VBUS sense (on the module)",
+      "free": false
+    },
+    {
+      "gpio": 25,
+      "pico_pin": null,
+      "pico_pad_mm": null,
+      "header": [],
+      "access": "on the Pico module only (no pad)",
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": [],
+      "adc": null,
+      "module_internal": "LED (on the module)",
+      "free": false
+    },
+    {
+      "gpio": 29,
+      "pico_pin": null,
+      "pico_pad_mm": null,
+      "header": [],
+      "access": "on the Pico module only (no pad)",
+      "kit_use": null,
+      "board_ui": null,
+      "template_use": null,
+      "functions": [],
+      "adc": 3,
+      "module_internal": "VSYS/3 ADC (on the module)",
+      "free": false
+    }
+  ],
+  "user_interface": {
+    "button": {
+      "ref": "SW1",
+      "gpio": 16,
+      "part": "XKB TS-1109S-C-H, 4.5 x 4.5 mm SMD tactile switch, 7 mm tall (LCSC C318908)",
+      "at_mm": [
+        22.54,
+        127.85
+      ],
+      "wiring": "GP16 to GND when pressed; no external pull-up"
+    },
+    "led": {
+      "ref": "D2",
+      "gpio": 18,
+      "part": "red 0603 LED KT-0603R (LCSC C2286) with R25 1k",
+      "at_mm": [
+        29.68,
+        129.2
+      ],
+      "wiring": "GP18 -> R25 1k -> D2 -> GND: high = on"
+    },
+    "reset": {
+      "ref": "SW2",
+      "pico_pin": 30,
+      "net": "RUN",
+      "part": "XKB TS-1109S-C-H (LCSC C318908), as SW1",
+      "at_mm": [
+        42.5,
+        127.85
+      ],
+      "wiring": "RUN to GND: restarts the Pico 2"
+    },
+    "bootsel": {
+      "where": "the Pico 2's own BOOTSEL button, on the module",
+      "use": "hold BOOTSEL and tap reset (SW2) to restart into the USB bootloader"
+    },
+    "pico_led": {
+      "gpio": 25,
+      "note": "on the module"
+    }
+  },
+  "headers": {
+    "J1": {
+      "name": "SWD",
+      "part": "JST BM03B-SRSS-TB, Raspberry Pi's 3-pin debug connector (as on the Pico H): 1 SWCLK, 2 GND, 3 SWDIO, top entry; the Debug Probe's JST cable plugs in",
+      "lcsc": "C160389",
+      "assembled_by_jlc": true,
+      "note": "SWCLK, GND, SWDIO from the Pico's debug pads (D1-D3), mounting pads to GND. For jumper wires, solder to the Pico's own SWD pads",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "SWCLK",
+          "at_mm": [
+            11.88,
+            108.5
+          ]
+        },
+        {
+          "pin": 2,
+          "net": "GND",
+          "at_mm": [
+            11.88,
+            109.5
+          ]
+        },
+        {
+          "pin": 3,
+          "net": "SWDIO",
+          "at_mm": [
+            11.88,
+            110.5
+          ]
+        }
+      ]
+    },
+    "J2": {
+      "name": "3V3 / GND / VSYS",
+      "part": "HX PM2.54-1xNP TP H8.5-YQ, 2.54 mm SMD female socket, 8.5 mm tall, facing up",
+      "lcsc": "C46635839",
+      "assembled_by_jlc": true,
+      "note": "power for circuits off the headers, in line with the Pico's top pad row: 3V3 from U7 (up to 1 A, also without a Pico), GND in the middle (a plug one pin off can't join 3V3 to VSYS), and VSYS (the phone's 5 V after D1, or USB), named as the Pico's pin 39",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "+3V3",
+          "at_mm": [
+            11.11,
+            88.6
+          ]
+        },
+        {
+          "pin": 2,
+          "net": "GND",
+          "at_mm": [
+            13.65,
+            88.6
+          ]
+        },
+        {
+          "pin": 3,
+          "net": "VSYS",
+          "at_mm": [
+            16.19,
+            88.6
+          ]
+        }
+      ]
+    },
+    "J3": {
+      "name": "Qwiic",
+      "part": "JST SM04B-SRSS-TB (Qwiic / STEMMA QT), 1.0 mm, side entry at the board's west edge",
+      "lcsc": "C160404",
+      "assembled_by_jlc": true,
+      "note": "Qwiic: 1 GND, 2 3V3 (U7), 3 SDA, 4 SCL (the phone's bus), mounting pads to GND; side entry at the board's west edge",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "GND",
+          "at_mm": [
+            8.1,
+            118.5
+          ]
+        },
+        {
+          "pin": 2,
+          "net": "+3V3",
+          "at_mm": [
+            8.1,
+            119.5
+          ]
+        },
+        {
+          "pin": 3,
+          "net": "I2C_SDA",
+          "at_mm": [
+            8.1,
+            120.5
+          ],
+          "gpio": 20
+        },
+        {
+          "pin": 4,
+          "net": "I2C_SCL",
+          "at_mm": [
+            8.1,
+            121.5
+          ],
+          "gpio": 21
+        }
+      ]
+    },
+    "J5": {
+      "name": "Pico pins 1-10",
+      "part": "HX PM2.54-1xNP TP H8.5-YQ, 2.54 mm SMD female socket, 8.5 mm tall, facing up",
+      "lcsc": "C46635846",
+      "assembled_by_jlc": true,
+      "note": "female header north of the Pico's north pad row (pins 1-10), clear of its soldering zone, a track to each pad, in line with J2",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "GP0",
+          "at_mm": [
+            70.03,
+            88.6
+          ],
+          "gpio": 0
+        },
+        {
+          "pin": 2,
+          "net": "GP1",
+          "at_mm": [
+            67.49,
+            88.6
+          ],
+          "gpio": 1
+        },
+        {
+          "pin": 3,
+          "net": "GND",
+          "at_mm": [
+            64.95,
+            88.6
+          ]
+        },
+        {
+          "pin": 4,
+          "net": "GP2",
+          "at_mm": [
+            62.41,
+            88.6
+          ],
+          "gpio": 2
+        },
+        {
+          "pin": 5,
+          "net": "GP3",
+          "at_mm": [
+            59.87,
+            88.6
+          ],
+          "gpio": 3
+        },
+        {
+          "pin": 6,
+          "net": "GP4",
+          "at_mm": [
+            57.33,
+            88.6
+          ],
+          "gpio": 4
+        },
+        {
+          "pin": 7,
+          "net": "GP5",
+          "at_mm": [
+            54.79,
+            88.6
+          ],
+          "gpio": 5
+        },
+        {
+          "pin": 8,
+          "net": "GND",
+          "at_mm": [
+            52.25,
+            88.6
+          ]
+        },
+        {
+          "pin": 9,
+          "net": "GP6",
+          "at_mm": [
+            49.71,
+            88.6
+          ],
+          "gpio": 6
+        },
+        {
+          "pin": 10,
+          "net": "GP7",
+          "at_mm": [
+            47.17,
+            88.6
+          ],
+          "gpio": 7
+        }
+      ]
+    },
+    "J6": {
+      "name": "Pico pins 11-20",
+      "part": "HX PM2.54-1xNP TP H8.5-YQ, 2.54 mm SMD female socket, 8.5 mm tall, facing up",
+      "lcsc": "C46635846",
+      "assembled_by_jlc": true,
+      "note": "female header north of the Pico's north pad row (pins 11-20), 0.5 mm west of J5 (a gap between the two sockets), a track to each pad",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "GP8",
+          "at_mm": [
+            44.13,
+            88.6
+          ],
+          "gpio": 8
+        },
+        {
+          "pin": 2,
+          "net": "GP9",
+          "at_mm": [
+            41.59,
+            88.6
+          ],
+          "gpio": 9
+        },
+        {
+          "pin": 3,
+          "net": "GND",
+          "at_mm": [
+            39.05,
+            88.6
+          ]
+        },
+        {
+          "pin": 4,
+          "net": "GP10",
+          "at_mm": [
+            36.51,
+            88.6
+          ],
+          "gpio": 10
+        },
+        {
+          "pin": 5,
+          "net": "GP11",
+          "at_mm": [
+            33.97,
+            88.6
+          ],
+          "gpio": 11
+        },
+        {
+          "pin": 6,
+          "net": "GP12",
+          "at_mm": [
+            31.43,
+            88.6
+          ],
+          "gpio": 12
+        },
+        {
+          "pin": 7,
+          "net": "GP13",
+          "at_mm": [
+            28.89,
+            88.6
+          ],
+          "gpio": 13
+        },
+        {
+          "pin": 8,
+          "net": "GND",
+          "at_mm": [
+            26.35,
+            88.6
+          ]
+        },
+        {
+          "pin": 9,
+          "net": "GP14",
+          "at_mm": [
+            23.81,
+            88.6
+          ],
+          "gpio": 14
+        },
+        {
+          "pin": 10,
+          "net": "GP15",
+          "at_mm": [
+            21.27,
+            88.6
+          ],
+          "gpio": 15
+        }
+      ]
+    },
+    "J7": {
+      "name": "GND / GP27 / GP26",
+      "part": "HX PM2.54-1xNP TP H8.5-YQ, 2.54 mm SMD female socket, 8.5 mm tall, facing up",
+      "lcsc": "C46635839",
+      "assembled_by_jlc": true,
+      "note": "the Pico's two free ADC inputs, GP26 (ADC0) and GP27 (ADC1), with GND, south of the Pico. With JP1 / JP2 closed, pins 3 / 2 carry the phone's SDA / SCL.",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "GND",
+          "at_mm": [
+            54.29,
+            128.0
+          ]
+        },
+        {
+          "pin": 2,
+          "net": "GP27",
+          "at_mm": [
+            51.75,
+            128.0
+          ],
+          "gpio": 27
+        },
+        {
+          "pin": 3,
+          "net": "GP26",
+          "at_mm": [
+            49.21,
+            128.0
+          ],
+          "gpio": 26
+        }
+      ]
+    },
+    "J4": {
+      "name": "GND / CHG",
+      "part": "two bare 2.2 x 1.8 mm pads, 3.3 mm apart (solder wires)",
+      "lcsc": null,
+      "assembled_by_jlc": false,
+      "note": "the phone's charging input (pogo pin 1, power INTO the phone) and GND, on the pogo tongue: for battery-extender / Qi experiments. Check the JP2601 limits before feeding it",
+      "pins": [
+        {
+          "pin": 1,
+          "net": "GND",
+          "at_mm": [
+            54.3,
+            152.75
+          ]
+        },
+        {
+          "pin": 2,
+          "net": "CHG_IN",
+          "at_mm": [
+            57.6,
+            152.75
+          ]
+        }
+      ]
+    }
+  },
+  "power": {
+    "+5V": {
+      "source": "phone, pogo pin 7",
+      "max_current_a": "what the phone allows: 1.0 today",
+      "board_rated_a": 2.0,
+      "present_when": "the phone switches it on (GP28 tells)",
+      "where": "pogo pad 7; feeds D1 -> VSYS, U6 (TOH memory, Q1's gate and the INT pull-up), R23 (sense)"
+    },
+    "VSYS": {
+      "source": "phone 5 V through D1 (SS34 Schottky, 3 A, ~0.3-0.45 V drop) or the Pico's USB VBUS (diode-OR'd on the module)",
+      "where": "J2 pin 3; Pico pin 39 (both labelled VSYS); U7's input",
+      "note": "the Pico's USB can't feed the phone (D1)"
+    },
+    "+3V3": {
+      "source": "U7 TLV62569 buck on the board, from VSYS (also without a Pico; on the phone's 5 V or the Pico's USB)",
+      "where": "J2 pin 1, J3 pin 2 (Qwiic)",
+      "max_current_ma": 1000,
+      "note": "U7 switches up to 2 A, but the phone's 5 V (1 A today by the phone's software, 2 A by its hardware) feeds the Pico too; the board's 3V3 tracks carry about 1 A. Not the Pico's 3V3(OUT) (pin 36, unconnected): never tie the two"
+    },
+    "3V3_MEM": {
+      "source": "U6 XC6206P332MR from the phone's +5V (present only while the phone supplies 5 V)",
+      "where": "U5 (TOH memory) and C6; R26 (Q1's gate pull-up) and R21 (INT's high level)",
+      "note": "not for other loads"
+    },
+    "GND": {
+      "where": "J1 pin 2, J2 pin 2, J3 pin 1 (Qwiic), J4 pin 1, Pico pins 3, 8, 13, 18 (on J5/J6), the whole bottom layer"
+    }
+  },
+  "phone_interface": {
+    "pogo_pins": [
+      {
+        "pin": 1,
+        "net": "CHG_IN",
+        "at_mm": [
+          54.2,
+          148.55
+        ],
+        "function": "phone's charging input (power INTO the phone): to J4, its path and GND return sized for 2 A; check JP2601 limits before feeding it"
+      },
+      {
+        "pin": 2,
+        "net": "GND",
+        "at_mm": [
+          54.2,
+          151.45
+        ],
+        "function": "ground"
+      },
+      {
+        "pin": 3,
+        "net": "TOH_ID",
+        "at_mm": [
+          57.1,
+          148.55
+        ],
+        "function": "ID resistor R20 10k 1% to GND: 8-bit addressed memory, 256-byte blocks"
+      },
+      {
+        "pin": 4,
+        "net": "TOH_INT",
+        "at_mm": [
+          57.1,
+          151.45
+        ],
+        "function": "interrupt to the phone: low by default (attach detection), high (max 1.8 V) = interrupt, only with the phone's permission. R21 2.7k from U6's 3.3 V (3V3_MEM) / R22 2.7k to GND (1.65 V), pulled low by Q1 unless GP19 asserts"
+      },
+      {
+        "pin": 5,
+        "net": "I2C_SCL",
+        "at_mm": [
+          60.0,
+          148.55
+        ],
+        "function": "I2C/I3C SCL, 3.3 V, phone is the controller, pull-ups on the phone"
+      },
+      {
+        "pin": 6,
+        "net": "I2C_SDA",
+        "at_mm": [
+          60.0,
+          151.45
+        ],
+        "function": "I2C/I3C SDA, 3.3 V, phone is the controller, pull-ups on the phone"
+      },
+      {
+        "pin": 7,
+        "net": "+5V",
+        "at_mm": [
+          62.9,
+          148.55
+        ],
+        "function": "5 V from the phone: as much as the phone allows (1 A today, a software limit; its hardware gives 2 A, which the board carries) (switched by the phone: on while it detects a cover, and afterwards while it keeps the cover powered)"
+      }
+    ],
+    "i2c": {
+      "pico_pins": {
+        "SDA": "GP20 (pin 26)",
+        "SCL": "GP21 (pin 27)",
+        "peripheral": "I2C0"
+      },
+      "voltage": 3.3,
+      "phone_clock_hz": 400000,
+      "phone_bus_mode": "I3C controller in mixed-fast mode, talking legacy I2C",
+      "pullups": "on the phone; none on the board, add none",
+      "clock_stretching": "not honoured by the phone: answer reads within ~2 us (see software/firmware/src/slave.rs)",
+      "spike_filter": "set IC_FS_SPKLEN >= 8 on the RP2350 (I3C traffic on the bus)",
+      "addresses": [
+        {
+          "address": "0x50-0x57",
+          "device": "U5 FT24C16A (24C16 EEPROM, 8 x 256-byte blocks, 16-byte pages)",
+          "use": "the TOH memory: the JTOH descriptor the phone reads at 0x50 when the board is attached"
+        },
+        {
+          "address": "0x58",
+          "device": "the Pico 2 (template firmware's I2C target)",
+          "use": "the template's command mailbox; your firmware may move it, off 0x50-0x57"
+        }
+      ],
+      "phone_registration": "the phone's i2c-dev only reaches addresses listed under `devices:` in the cover's TOH config (/usr/share/tohd-1/tohs/<vendor>/<product>/*.yaml)",
+      "header": "J3, Qwiic (1 GND, 2 3V3, 3 SDA, 4 SCL): Qwiic / STEMMA QT boards plug in, with or without the Pico (the phone is the bus controller; register their addresses in the TOH config)",
+      "solder_jumpers": {
+        "JP1": {
+          "joins": [
+            "I2C_SDA",
+            "GP26"
+          ],
+          "at_mm": [
+            64.3,
+            128.45
+          ],
+          "default": "open"
+        },
+        "JP2": {
+          "joins": [
+            "I2C_SCL",
+            "GP27"
+          ],
+          "at_mm": [
+            59.0,
+            128.65
+          ],
+          "default": "open"
+        },
+        "use": "close both (a blob of solder across each) to put the phone's SDA / SCL on J7 (pin 3 SDA, pin 2 SCL, pin 1 GND): for a microcontroller wired to J7 instead of a Pico, or to give the Pico its second I2C block (I2C1: GP26 SDA, GP27 SCL) on the phone's bus",
+        "closed_rules": "GP26 / GP27 are then phone bus lines: open-drain only, internal pull-ups off, no ADC use; the same rules as GP20 / GP21 (docs/WARNINGS.md)",
+        "open_stub_mm": "about 14 on SDA, 2 on SCL while open; harmless at 400 kHz",
+        "length": "both branches reach their Pico pin (31 / 32) first and J7 hangs off the pin; from the tongue vias through closed jumpers, SDA / SCL measure about 46 / 48 mm to the Pico pins and 57 / 56 mm to J7 (a meander on GP27 splits the 3.3 mm J7 pad offset)"
+      },
+      "esd": "one ESD5Z5.0 TVS per line on the pogo tongue: D3 INT, D4 SDA, D5 SCL, D6 +5V (about 80 pF each)"
+    },
+    "int": {
+      "pico_pin": "GP19 (pin 25) -> Q1 AO3400A gate",
+      "on_the_pogo_pin": "asserted = high (1.65 V, 1.60-1.70 V, from U6's 3.3 V through R21 2.7k / R22 2.7k; U6 runs on the phone's 5 V only; spec max 1.8 V); released = low (Q1 on)",
+      "from_the_pico": "open-drain: GP19 driven LOW asserts INT, GP19 released (input, no pulls) releases it; never drive it HIGH (through R26 it would back-feed U6 / U5 and the phone's 5 V pin)",
+      "default": "low (the spec's default): R26 10k from U6's 3.3 V (3V3_MEM) holds Q1's gate high as soon as the phone supplies 5 V (U6 follows its input up, so the gate rises with the 5 V), before the Pico runs, on an unflashed Pico and without one; with the phone's 5 V off, R21 / R22 pull INT low",
+      "permission": "JP2601: a TOH raises INT only once the phone allows it. The template asserts INT for a pending event only after command 0x06 INT 1 and only while the phone supplies 5 V (GP28); toh-templated sends it",
+      "safety": "INT's high level comes only from the phone's 5 V: the Pico can't drive an unpowered phone's INT"
+    },
+    "id": {
+      "resistor": "R20 10k 1%",
+      "meaning": "8-bit addressed memory with 256-byte blocks at 0x50"
+    },
+    "charging_input": {
+      "pogo_pin": 1,
+      "header": "J4 (GND, CHG)",
+      "voltage_v": "5-9",
+      "board_rated_a": 2.0,
+      "phone_current": "not known yet (bring-up check)",
+      "pi_flag": "set the descriptor's PI for a cover that feeds it (toh-template-ctl eeprom-image FILE power-input; the package installs toh-template-eeprom-pi.bin)",
+      "warning": "power INTO the phone: never above 9 V, never from the phone's own 5 V (pin 7 / J2)"
+    }
+  },
+  "software": {
+    "template": "software/ (firmware, toh-templated service, Sailfish app, virtual TOH)",
+    "firmware": {
+      "path": "software/firmware",
+      "language": "Rust (embassy-rp)",
+      "build": "software/firmware/scripts/build.sh",
+      "identity": {
+        "vendor_id": "0x0000 (JP2601 development vendor ID)",
+        "product_id": "0x0001"
+      },
+      "descriptor": "built on the host (software/host/toh-client/src/image.rs, IDs and names in toh-client/src/lib.rs), installed as /usr/share/toh-templated/toh-template-eeprom.bin and written into U5 on the phone with Symbiosis's toh_writer (package symbiosis-tools); fit the board again afterwards. The firmware never writes U5"
+    },
+    "protocol": "software/README.md, 'The protocol'",
+    "service": {
+      "name": "toh-templated",
+      "dbus": "org.sailfishos.TohTemplate1 at /org/sailfishos/TohTemplate1 (system bus)",
+      "symbiosis_config": "software/host/packaging/toh/0000/0001/10-template.yaml"
+    },
+    "virtual_toh": "cd software/host && cargo build --release -p toh-templated --features virtual-toh && ./target/release/toh-template-ctl --virtual ../firmware/dist/toh-template.bin demo"
+  },
+  "docs": {
+    "getting_started": "docs/GETTING_STARTED.md",
+    "by_hand": "docs/BY_HAND.md",
+    "overview": "README.md",
+    "without_pico": "docs/WITHOUT_PICO.md",
+    "board": "docs/HARDWARE.md",
+    "warnings": "docs/WARNINGS.md",
+    "open_issues": "docs/OPEN_ISSUES.md",
+    "software": "software/README.md",
+    "cover": "board/mech/README.md",
+    "ordering": "docs/ORDERING.md",
+    "schematic": "board/output/common/toh_pico2_dev2_schematic.pdf"
+  }
+}

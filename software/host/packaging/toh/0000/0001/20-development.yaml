@@ -1,0 +1,12 @@
+---
+# Development phones only (package toh-templated-virtual). Symbiosis reads the
+# files in this directory in name order and adds these lists to
+# 10-template.yaml's:
+# - the service's development build may borrow the bus too (with this package
+#   installed, it is the one that talks to a real cover);
+# - the TOH memory (U5, 0x50) is reachable, for `toh-template-ctl memory`.
+access:
+  i2c-dev:
+    - /usr/libexec/toh/toh-templated-virtual
+devices:
+  - address: 0x50
