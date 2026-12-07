@@ -43,7 +43,7 @@ INT (pogo pin 4) is how the cover signals the phone.
 
 - **INT is low by default.** The phone uses it to detect that a TOH is attached. A TOH may raise it (max 1.8 V) **only after the phone has allowed it** (JP2601).
   - The template raises INT only after the phone sends command `06` INT 1. It also needs an event pending and the phone supplying 5 V.
-  - A raised INT may look to the phone like the TOH being removed. How the phone reacts to INT isn't documented yet ([OPEN_ISSUES.md](OPEN_ISSUES.md)).
+  - **Pulse INT, never hold it.** The phone also uses INT to see the TOH go: a held-high INT looks like the TOH being removed. The template pulses it for 1 ms, once per event.
 - **Never connect INT or ID (pogo pins 4 and 3) to 3.3 V or 5 V** (JP2601). The board sets INT's high level with R21/R22 from U6's 3.3 V. U6 only runs on the phone's 5 V. Don't add anything to that net.
 
 ## The phone's I2C bus

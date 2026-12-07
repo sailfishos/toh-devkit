@@ -166,6 +166,9 @@ pub struct VirtualToh {
     button_down: bool,
     memory: Arc<Mutex<Eeprom>>,
     tmp102: Arc<Mutex<Tmp102>>,
+    /// INT at the last sample, and its rising edges since `take_int_pulses`.
+    int_was: bool,
+    int_pulses: u32,
 }
 
 impl VirtualToh {
@@ -197,6 +200,8 @@ impl VirtualToh {
             button_down: false,
             memory,
             tmp102,
+            int_was: false,
+            int_pulses: 0,
         };
         toh.apply_inputs();
         // Boot, and the phone's settling time after it switches the 5 V on.
@@ -284,12 +289,35 @@ impl VirtualToh {
         self.emulator.gpio_read(pins::LED)
     }
 
+    /// How many times INT has gone high since the last call: the phone's INT is
+    /// edge-triggered, and the cover pulses it once per event.
+    pub fn take_int_pulses(&mut self) -> u32 {
+        std::mem::take(&mut self.int_pulses)
+    }
+
+    /// Run the emulator, watching INT for rising edges (sampled every
+    /// `SLICE * 16` cycles at most, about 0.44 ms: shorter than a pulse).
+    fn step(&mut self, cycles: u64) -> io::Result<()> {
+        let mut left = cycles;
+        while left > 0 {
+            let s = left.min(SLICE * 16);
+            self.emulator.run(s).map_err(emulator_error)?;
+            left -= s;
+            let now = self.int();
+            if now && !self.int_was {
+                self.int_pulses += 1;
+            }
+            self.int_was = now;
+        }
+        Ok(())
+    }
+
     /// Let the cover run for `ms` milliseconds of its own time.
     pub fn run_ms(&mut self, ms: u64) -> io::Result<()> {
         let mut left = ms * CYCLES_PER_MS;
         while left > 0 {
             let step = left.min(SLICE * 16);
-            self.emulator.run(step).map_err(emulator_error)?;
+            self.step(step)?;
             left -= step;
         }
         Ok(())
@@ -335,11 +363,11 @@ impl VirtualToh {
                 .i2c_target_write_byte(I2C_INSTANCE, byte)
                 .map_err(bus_error)?;
             if index % 8 == 7 {
-                self.emulator.run(SLICE).map_err(emulator_error)?;
+                self.step(SLICE)?;
             }
         }
         self.stop()?;
-        self.emulator.run(SLICE * 4).map_err(emulator_error)?;
+        self.step(SLICE * 4)?;
         Ok(())
     }
 
@@ -351,7 +379,7 @@ impl VirtualToh {
             bytes.push(self.read_byte()?);
         }
         self.stop()?;
-        self.emulator.run(SLICE * 4).map_err(emulator_error)?;
+        self.step(SLICE * 4)?;
         Ok(bytes)
     }
 
@@ -360,7 +388,7 @@ impl VirtualToh {
             match self.emulator.bus.i2c_target_read_byte(I2C_INSTANCE) {
                 Ok(byte) => return Ok(byte),
                 Err(TargetBusError::WouldBlock) => {
-                    self.emulator.run(SLICE).map_err(emulator_error)?;
+                    self.step(SLICE)?;
                 }
                 Err(error) => return Err(bus_error(error)),
             }

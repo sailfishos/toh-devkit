@@ -103,7 +103,7 @@ So treat GP19 as open-drain:
 - make it an input to release it;
 - never drive it high ([WARNINGS.md](WARNINGS.md)).
 
-The template raises INT only after the phone has given permission (command `06`).
+The template raises INT only after the phone has given permission (command `06`), and only as a short pulse (1 ms), once per event: the phone's INT is edge-triggered, and a held-high INT looks to the phone like the TOH being removed.
 
 Symbiosis (0.4.1, November 2026) passes INT to a service that subscribes to it (`SubscribeInterrupts`, with `access: interrupts:` in the TOH config). The template's service doesn't use that yet. It polls instead ([OPEN_ISSUES.md](OPEN_ISSUES.md)).
 

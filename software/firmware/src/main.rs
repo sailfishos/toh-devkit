@@ -138,10 +138,18 @@ async fn main(spawner: Spawner) {
     // pulls), never driven high. Driven high it would back-feed U6 / U5 and the
     // phone's 5 V pin through R26 whenever the Pico runs on USB with the
     // phone's 5 V off.
+    //
+    // REV 2 (feature "rev2"): GP19 is U8's enable and input instead; R26 holds it
+    // low (INT off) until the firmware runs, and GP19 is push-pull: high asserts
+    // INT, low releases it. Driving it high with the phone's 5 V off is harmless
+    // there: U8 is unpowered and its inputs tolerate it.
     let mut int = Flex::new(p.PIN_19);
     int.set_pull(Pull::None);
-    int.set_low(); // the level it drives when enabled
+    int.set_low(); // REV 1: the level it drives when enabled; REV 2: INT released
+    #[cfg(not(feature = "rev2"))]
     int.set_as_input(); // released: INT not asserted
+    #[cfg(feature = "rev2")]
+    int.set_as_output(); // driven low: INT not asserted
 
     // The devkit board: phone I2C on GP20 (SDA) / GP21 (SCL), I2C0's second pin
     // pair. The phone provides the pull-ups on the TOH bus. Keep the RP2350's own

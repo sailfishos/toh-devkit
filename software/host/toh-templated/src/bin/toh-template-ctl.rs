@@ -299,10 +299,16 @@ help, quit";
         }
         let cover = toh.bus_mut();
         let _ = cover.run_ms(20); // let the firmware catch up before showing its pins
+        let pulses = cover.take_int_pulses();
         println!(
-            "     LED (D2) {}, INT {}",
+            "     LED (D2) {}, INT {}{}",
             if cover.led() { "on" } else { "off" },
-            if cover.int() { "raised" } else { "low" }
+            if cover.int() { "raised" } else { "low" },
+            if pulses > 0 {
+                format!(" ({pulses} pulse{})", if pulses == 1 { "" } else { "s" })
+            } else {
+                String::new()
+            }
         );
     }
 }
@@ -383,7 +389,8 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
     )?;
 
     // The button: an event. INT stays low (the spec's default) until the phone
-    // allows the cover to use it; then INT is raised until the phone clears it.
+    // allows the cover to use it; then the cover pulses INT once per event,
+    // never holding it (the phone reads a held INT as the cover taken off).
     check(
         !toh.read_inputs()?.int_enabled,
         "READ: INT not enabled after reset",
@@ -392,6 +399,7 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
         !toh.bus_mut().int_driven_high(),
         "GP19 never driven high (through R26 it would back-feed U6 / U5 and the phone's 5 V pin)",
     )?;
+    toh.bus_mut().take_int_pulses();
     toh.bus_mut().set_button(true);
     toh.bus_mut().run_ms(50)?;
     toh.bus_mut().set_button(false);
@@ -401,7 +409,7 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
         "button press -> event 1",
     )?;
     check(
-        !toh.bus_mut().int(),
+        toh.bus_mut().take_int_pulses() == 0 && !toh.bus_mut().int(),
         "INT stays low without the phone's permission",
     )?;
     check(
@@ -409,12 +417,26 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
         "INT enabled (command 06)",
     )?;
     toh.bus_mut().run_ms(50)?;
-    check(toh.bus_mut().int(), "INT raised while the event is pending")?;
+    check(
+        toh.bus_mut().take_int_pulses() == 1 && !toh.bus_mut().int(),
+        "one INT pulse for the pending event, then INT low again",
+    )?;
+    toh.bus_mut().run_ms(50)?;
+    check(
+        toh.bus_mut().take_int_pulses() == 0,
+        "no second pulse for the same event",
+    )?;
+    toh.raise_event(0x42)?;
+    toh.bus_mut().run_ms(50)?;
+    check(
+        toh.bus_mut().take_int_pulses() == 1,
+        "a new event (replacing the first): one more pulse",
+    )?;
     toh.ack_event()?;
     toh.bus_mut().run_ms(50)?;
     check(
-        toh.status()?.event == 0 && !toh.bus_mut().int(),
-        "ack clears the event and INT",
+        toh.status()?.event == 0 && toh.bus_mut().take_int_pulses() == 0 && !toh.bus_mut().int(),
+        "ack clears the event, no pulse",
     )?;
 
     // Without the phone's 5 V the cover keeps INT low, event or not.
@@ -422,7 +444,7 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
     toh.raise_event(0x42)?;
     toh.bus_mut().run_ms(50)?;
     check(
-        toh.status()?.event == 0x42 && !toh.bus_mut().int(),
+        toh.status()?.event == 0x42 && toh.bus_mut().take_int_pulses() == 0 && !toh.bus_mut().int(),
         "no phone 5 V: event kept, INT stays low",
     )?;
     check(
@@ -431,11 +453,15 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
     )?;
     toh.bus_mut().set_phone_5v(true);
     toh.bus_mut().run_ms(50)?;
-    check(toh.bus_mut().int(), "phone 5 V back: INT raised")?;
+    check(
+        toh.bus_mut().take_int_pulses() == 1 && !toh.bus_mut().int(),
+        "phone 5 V back: one pulse for the pending event",
+    )?;
     check(!toh.enable_int(false)?, "INT disabled")?;
+    toh.raise_event(0x43)?;
     toh.bus_mut().run_ms(50)?;
     check(
-        !toh.bus_mut().int(),
+        toh.bus_mut().take_int_pulses() == 0 && !toh.bus_mut().int(),
         "disabled: INT low, event still pending",
     )?;
     toh.ack_event()?;
