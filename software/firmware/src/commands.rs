@@ -35,10 +35,9 @@
 //! same code).
 //!
 //! REV 2 boards (feature `rev2`): INT rests low through R22 alone; GP19 drives
-//! Q1's gate (an N-FET), push-pull. GP19 HIGH turns Q1 on, which pulls the gate
-//! of Q2 (a P-FET on U6's 3.3 V) low against R31, so Q2 drives INT to 1.65 V
-//! through R21 / R22; LOW releases it. R26 (4.7k) holds Q1 off before the
-//! firmware runs.
+//! U8's enable and input, push-pull, so GP19 HIGH asserts INT (1.65 V through
+//! R21 / R22, from U8 on U6's 3.3 V) and LOW releases it. R26 (4.7k) holds the
+//! enable low before the firmware runs.
 //!
 //! REV 1 boards (the default build): INT is switched: GP19 is Q1's gate, and Q1 pulls INT low while
 //! it is high, so GP19 LOW asserts INT. R26 holds the gate high from U6, the
@@ -199,13 +198,13 @@ fn release_int(int: &mut Flex<'static>) {
     int.set_as_input();
 }
 
-/// REV 2: push-pull into Q1's gate, high asserts INT (through Q2).
+/// REV 2: push-pull into U8's enable, high asserts INT.
 #[cfg(feature = "rev2")]
 fn assert_int(int: &mut Flex<'static>) {
     int.set_high();
 }
 
-/// REV 2: low, Q1 and Q2 off: INT low through R22.
+/// REV 2: low, U8 off: INT low through R22.
 #[cfg(feature = "rev2")]
 fn release_int(int: &mut Flex<'static>) {
     int.set_low();

@@ -44,7 +44,7 @@ log = "0.4.34"
 slave-bytewise = []
 # Log I2C write data at trace level.
 verbose-payloads = []
-# Board REV 2: GP19 drives Q1's gate (Q1 / Q2 switch INT), push-pull, HIGH asserts INT. Without it
+# Board REV 2: GP19 drives U8's enable, push-pull, HIGH asserts INT. Without it
 # (REV 1): GP19 is Q1's gate, open-drain, LOW asserts INT. REV 1 firmware on a REV 2
 # board never asserts INT (safe); REV 2 firmware on a REV 1 board would assert INT
 # whenever it isn't pulsing: don't.

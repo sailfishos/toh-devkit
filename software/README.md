@@ -73,7 +73,7 @@ If you implement this on a microcontroller of your own ([docs/WITHOUT_PICO.md](.
 **INT.** INT is the cover's interrupt line to the phone. The JP2601 spec (the TOH interface specification) keeps INT low by default. It lets a TOH raise INT only "once it has been given permission to use INT from the device", but doesn't say how. Here the permission is command `06`:
 - After `06 01`, the cover pulses INT (GP19 low, through Q1, for 1 ms) once for each event, and only while the phone supplies 5 V. It pulses again for a still-pending event when the phone's 5 V comes back or the phone grants INT again.
 - INT is never held high. The phone's INT is edge-triggered, and the phone also reads INT to see the TOH attach (low) and go (high), so a held INT would look like the cover taken off.
-- REV 2 boards drive INT the other way round (GP19 high, through Q1 / Q2): build the firmware with `BOARD_REV=2 scripts/build.sh` (feature `rev2`). The default build is for REV 1 boards.
+- REV 2 boards drive INT the other way round (GP19 high, through U8): build the firmware with `BOARD_REV=2 scripts/build.sh` (feature `rev2`). The default build is for REV 1 boards.
 - The permission lasts until `06 00` or until the Pico resets. Taking the cover off unpowers the Pico and so resets it, unless the Pico runs on USB: then the permission stays until `06 00`.
 - toh-templated sends the permission with every poll, because a cover swapped between two polls has forgotten it. But the service doesn't wait for INT itself: it polls.
 - Symbiosis 0.4.1 can deliver INT to the service: `SubscribeInterrupts`, with `access: interrupts:` in the TOH config. The template doesn't use it yet.
