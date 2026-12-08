@@ -139,10 +139,11 @@ async fn main(spawner: Spawner) {
     // phone's 5 V pin through R26 whenever the Pico runs on USB with the
     // phone's 5 V off.
     //
-    // REV 2 (feature "rev2"): GP19 is U8's enable and input instead; R26 holds it
-    // low (INT off) until the firmware runs, and GP19 is push-pull: high asserts
-    // INT, low releases it. Driving it high with the phone's 5 V off is harmless
-    // there: U8 is unpowered and its inputs tolerate it.
+    // REV 2 (feature "rev2"): GP19 is Q1's gate instead (Q1 switches Q2, which
+    // drives INT from U6's 3.3 V); R26 holds it low (INT off) until the firmware
+    // runs, and GP19 is push-pull: high asserts INT, low releases it. Driving it
+    // high with the phone's 5 V off is harmless there: U6's 3.3 V is gone, so Q2
+    // has nothing to switch onto INT.
     let mut int = Flex::new(p.PIN_19);
     int.set_pull(Pull::None);
     int.set_low(); // REV 1: the level it drives when enabled; REV 2: INT released
