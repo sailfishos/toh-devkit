@@ -34,7 +34,7 @@ Wire it to the Pico footprint's pads. They are labelled on the board ([HARDWARE.
 - **SDA and SCL:** pad 26 (GP20) and pad 27 (GP21), the phone's I²C bus. Or close the solder jumpers JP1 / JP2 and use J7: pin 3 SDA, pin 2 SCL, pin 1 GND. Use 3.3 V logic and **no pull-ups**: the phone has them.
 - **GND:** pad 23, or any GND pin on the sockets.
 - **Power:** from J2. Use **3V3** (the board's regulator, up to about 1 A) or **VSYS** (the phone's 5 V after a diode, about 4.7 V). Both are on only while the phone supplies 5 V.
-- **INT** (optional): pad 25 (GP19). It drives INT through the transistor Q1, so the logic is inverted: pull it **low** to raise the phone's INT, and make it an input otherwise. Never drive it high. Raise INT only after the phone has allowed it.
+- **INT** (optional): pad 25 (GP19). It drives INT through the buffer U8: drive it **high** to raise the phone's INT, and low otherwise (R26 holds it low). Raise INT only after the phone has allowed it, and only as a short pulse. On a REV 1 board it's the other way round, through the transistor Q1: pull it low to raise INT, make it an input otherwise, and never drive it high.
 
 Your firmware is an **I²C target** on the phone's bus: it answers, and the phone starts every transfer. The rules are below, and [WARNINGS.md](WARNINGS.md) has the reasons.
 - Use a target address of your own. Keep off 0x50–0x57 (the TOH memory), and off 0x58 (the template) if you might also fit a Pico with the template.
@@ -95,8 +95,8 @@ Things that cause trouble without a Pico on the board:
 - **Some Pico pads are wired to parts on the board.** Use them for those parts, or not at all:
   - pad 21 (GP16) goes to the button SW1
   - pad 24 (GP18) goes to the LED D2 through 1 kΩ
-  - pad 34 (GP28) goes to a 10k / 10k divider from the phone's 5 V, which sits at about 2.5 V while the phone supplies 5 V.
-- **INT is open-drain.** Pad 25 (GP19) sits at 3.3 V through R26 from the TOH memory's supply. Pull it low or let it go. Driving it high feeds that supply.
+  - pad 34 (GP28) goes to a 4.7k / 4.7k divider from the phone's 5 V, which sits at about 2.5 V while the phone supplies 5 V.
+- **INT is active-high on REV 2.** Pad 25 (GP19) sits low through R26; driving it high raises INT through U8. On REV 1 it sits at 3.3 V through R26 from the TOH memory's supply: pull it low or let it go there, since driving it high feeds that supply.
 - **JP1 / JP2 closed** put the phone's bus on pads 31 / 32 (GP26 / GP27) and on J7 as well. The same rules apply there.
 - **The phone only reads U5 at attach or start-up.** After `toh_writer`, shut the phone down and switch it on again, or remove the board and attach it again. When you write U5 again later, stop your service first: it holds the bus while it runs.
 - **The phone only reaches addresses in your TOH config** (`devices:`). A new address that isn't listed gives "No such file or directory".

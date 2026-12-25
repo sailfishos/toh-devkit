@@ -29,8 +29,9 @@ The phone supplies the cover with 5 V on pogo pin 7, and switches it on and off.
 
 | Don't | Why | Instead |
 |---|---|---|
-| **Drive GP19 high** | GP19 is the gate of Q1, the transistor that drives INT. U6 is the TOH memory's regulator, and R26 (10k) connects GP19 to U6's output (3V3_MEM, the TOH memory's 3.3 V supply). With the phone's 5 V off, driving GP19 high powers U5 and back-feeds U6. Through U6 it reaches the phone's 5 V pin (a fraction of a mA). | Treat GP19 as open-drain: pull it low or let it go, never drive it high. Q1 inverts the signal: GP19 **low** raises INT (high). Set GP19 as an **input with no pulls** to release INT. R26 holds INT released whenever the phone supplies 5 V. |
-| **Make GP28 an output** | GP28 senses the phone's 5 V through R23 (10k from pin 7). Driven high, it feeds pin 7 the same way. | Keep GP28 an input, with no pulls. |
+| **Hold GP19 high, or raise it without the phone's permission** | On REV 2 boards GP19 high raises INT, through U8. A held INT looks to the phone like the cover being taken off, and JP2601 lets a TOH raise INT only once the phone allows it. | Drive GP19 high only for a short pulse, after the phone has allowed INT (command `06`), and low otherwise ([HARDWARE.md](HARDWARE.md), "INT, in one paragraph"). |
+| **On a REV 1 board: drive GP19 high at all** | On the first test boards (REV 1), GP19 is the gate of Q1, and R26 (10k) connects it to U6's output, the TOH memory's 3.3 V supply. With the phone's 5 V off, driving GP19 high powers U5 and back-feeds U6, and through U6 the phone's 5 V pin. | Treat GP19 as open-drain there: pull it low to raise INT, make it an input to release it. Build the firmware with `BOARD_REV=1`. |
+| **Make GP28 an output** | GP28 senses the phone's 5 V through R23 (4.7k from pin 7; 10k on REV 1). Driven high, it feeds pin 7 the same way. | Keep GP28 an input, with no pulls. |
 | **Turn on the RP2350's pull-ups on GP20/GP21** (I²C) | **embassy's I²C configs turn them on by default.** embassy is the Rust framework the firmware uses. These pull-ups would pull the phone's bus up while the phone is off. Through U5's protection diodes they can also power the memory chip's supply, and from there pin 7. | Set `sda_pullup = false` and `scl_pullup = false`, as `software/firmware/src/main.rs` does. The phone has its own pull-ups. |
 | **Use GP26 / GP27 as ADC or push-pull pins with JP1 / JP2 closed** | When closed, the solder jumpers join GP26 / GP27 and J7's pins 3 / 2 to the phone's SDA / SCL. Driven high or pulled up, those pins back-feed the phone's bus like GP20 / GP21. | Leave JP1 / JP2 open unless you want the phone's I²C on J7. If you close them, use GP26 / GP27 as open-drain only, with pull-ups off. The rules above and below then apply to GP26 / GP27 too. |
 | **Make the Pico an I²C controller on the phone's bus** | With the phone's 5 V off, a controller powers the phone's bus and U5 the same way. With the 5 V on, it fights the phone's own controller. | Stay a target. The template never drives the bus. The TOH memory is written from the phone with `toh_writer`. |
@@ -43,7 +44,7 @@ INT (pogo pin 4) is how the cover signals the phone.
 
 - **INT is low by default.** The phone uses it to detect that a TOH is attached. A TOH may raise it (max 1.8 V) **only after the phone has allowed it** (JP2601).
   - The template raises INT only after the phone sends command `06` INT 1. It also needs an event pending and the phone supplying 5 V.
-  - A raised INT may look to the phone like the TOH being removed. How the phone reacts to INT isn't documented yet ([OPEN_ISSUES.md](OPEN_ISSUES.md)).
+  - **Pulse INT, never hold it.** The phone also uses INT to see the TOH go: a held-high INT looks like the TOH being removed. The template pulses it for 1 ms, once per event.
 - **Never connect INT or ID (pogo pins 4 and 3) to 3.3 V or 5 V** (JP2601). The board sets INT's high level with R21/R22 from U6's 3.3 V. U6 only runs on the phone's 5 V. Don't add anything to that net.
 
 ## The phone's I2C bus

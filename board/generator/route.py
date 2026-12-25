@@ -266,6 +266,41 @@ elif mode == "prune":
                       f"({pcbnew.ToMM(saved[0][0].x) - 100:.2f}, {pcbnew.ToMM(saved[0][0].y) - 100:.2f})")
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     print("dead-end stubs into a pour removed:", n_stub)
+    # Router duplicates: a track with the same two ends as another of the same net and layer, at least as wide (2026-12-07:
+    # Freerouting laid a 0.15 mm RUN segment over the 0.2 mm one between SW2's two RUN pads). It carries nothing.
+    _trk = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK"]
+    n_dup, _gone = 0, set()
+    for t in _trk:
+        if t.IsLocked():
+            continue
+        if any(u is not t and id(u) not in _gone and u.GetNetCode() == t.GetNetCode() and u.GetLayer() == t.GetLayer()
+               and u.GetWidth() >= t.GetWidth() and {key(t.GetStart()), key(t.GetEnd())} == {key(u.GetStart()), key(u.GetEnd())}
+               for u in _trk):
+            _gone.add(id(t)); b.Delete(t); n_dup += 1
+    print("router tracks duplicating a wider one removed:", n_dup)
+    # Router paths a hand-laid one already makes (2026-12-08, review: "that's already connected by the track on the right":
+    # Freerouting ran a second +3V3 path from L1 / C8 down to the Qwiic connector beside the hand-laid one). Any run of
+    # router tracks only (unlocked; the generator locks its own) on a net other than GND goes if nothing becomes unconnected.
+    n_par = 0
+    _nets = sorted({t.GetNetname() for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and not t.IsLocked()} - {"GND"})
+    for net in _nets:
+        for run, ek, npads in runs_of(net):
+            if any(u.IsLocked() for u in run):
+                continue
+            saved = save(run)
+            for u in run:
+                b.Delete(u)
+            b.BuildConnectivity()
+            if unconnected() > base:
+                for (s_, e_, w_, L_, nc_, lk_) in saved:
+                    u = pcbnew.PCB_TRACK(b); u.SetStart(s_); u.SetEnd(e_); u.SetWidth(w_); u.SetLayer(L_); u.SetNetCode(nc_)
+                    u.SetLocked(lk_); b.Add(u)
+            else:
+                n_par += 1
+                print("  removed (a hand path already connects it):", net, f"{sum(pcbnew.ToMM((e_ - s_).EuclideanNorm()) for s_, e_, *_ in saved):.2f} mm at "
+                      f"({pcbnew.ToMM(saved[0][0].x) - 100:.2f}, {pcbnew.ToMM(saved[0][0].y) - 100:.2f})")
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    print("router runs a hand-laid path already makes, removed:", n_par)
     # Track ends that land on a small pad (< 2 mm) off its centre are moved to the centre, so the
     # track runs straight into the pad . A transplanted MCU block's own copper would
     # be left alone (VENDOR, vblocks); this board has none, so the sets below are empty in effect.

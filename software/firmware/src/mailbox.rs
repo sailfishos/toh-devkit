@@ -15,6 +15,7 @@
 //! Events are the application's own (the template: 1 button pressed).
 
 use core::cell::RefCell;
+use core::sync::atomic::{AtomicU32, Ordering};
 
 use embassy_sync::blocking_mutex::Mutex;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
@@ -195,8 +196,18 @@ pub fn complete(result: Result<&[u8], u8>) {
     });
 }
 
+/// Counts `set_event` calls, so INT can be pulsed once per event, even when an
+/// event replaces another with the same code.
+static EVENT_SEQ: AtomicU32 = AtomicU32::new(0);
+
 /// Application side: record an event for the phone (it reads it with the status).
 pub fn set_event(event: u8) {
     log::debug!("mailbox: event {:02x} recorded", event);
     MAILBOX.lock(|cell| cell.borrow_mut().event = event);
+    EVENT_SEQ.fetch_add(1, Ordering::Relaxed);
+}
+
+/// How many events have been recorded since reset (wraps).
+pub fn event_seq() -> u32 {
+    EVENT_SEQ.load(Ordering::Relaxed)
 }

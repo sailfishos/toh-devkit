@@ -73,7 +73,7 @@ skipped = sorted((r for r in PARTS if r not in LCSC), key=natkey)
 # Parts deliberately not assembled by JLC: the pogo pads and J4's wire pads (bare copper), the solder
 # jumpers, and the Pico 2 in the without-pico2 variant. Any other part without an LCSC number would be
 # missing from the assembled board: say so loudly.
-NOT_BY_JLC = {"J4", "J10", "JP1", "JP2", "U1"}
+NOT_BY_JLC = {"J4", "J10", "JP1", "JP2", "JP3", "JP4", "JP5", "R30", "TP1", "TP2", "TP3", "TP4", "U1"}   # copper only (pads, solder jumpers), R30 not fitted
 unexpected = [r for r in skipped if r not in NOT_BY_JLC]
 if unexpected:
     print(f"WARNING: no LCSC part number for {', '.join(unexpected)}: JLC won't place them. Add them to LCSC in design.py "

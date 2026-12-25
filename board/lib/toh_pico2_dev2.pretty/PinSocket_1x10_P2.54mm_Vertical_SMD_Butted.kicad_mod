@@ -489,9 +489,7 @@
 		(offset
 			(xyz 0 0 0)
 		)
-		(scale
-			(xyz 1 1 1)
-		)
+		(scale (xyz 1 1 0.5882))
 		(rotate
 			(xyz 0 0 0)
 		)

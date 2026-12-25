@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.7"
     },
-    "CreationDate": "2026-11-27T10:20:29+01:00"
+    "CreationDate": "2026-12-25T13:38:36+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -15,10 +15,10 @@
     },
     "Size": {
       "X": 70.0488,
-      "Y": 69.9
+      "Y": 71.2
     },
     "LayerNumber": 2,
-    "BoardThickness": 1.0,
+    "BoardThickness": 1.6,
     "Finish": "HAL lead-free"
   },
   "DesignRules": [
@@ -98,7 +98,7 @@
     {
       "Type": "Dielectric",
       "Color": "R109G116B75",
-      "Thickness": 0.91,
+      "Thickness": 1.51,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to B.Cu)"
