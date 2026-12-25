@@ -29,17 +29,17 @@
 //!
 //! INT is a pulse ([`INT_PULSE`]), once per event, never held: the phone's INT
 //! is edge-triggered, and it also reads INT to see the TOH attach (low) and go
-//! (high), so a held INT would look like the cover taken off (Tomi, 2026-12-07).
+//! (high), so a held INT would look like the cover taken off.
 //! The cover pulses again for a pending event when the phone's 5 V comes back
 //! or the phone grants INT again, and for each new event (even one with the
 //! same code).
 //!
-//! REV 2 boards (feature `rev2`): INT rests low through R22 alone; GP19 drives
+//! REV 2 boards (the default build): INT rests low through R22 alone; GP19 drives
 //! U8's enable and input, push-pull, so GP19 HIGH asserts INT (1.65 V through
 //! R21 / R22, from U8 on U6's 3.3 V) and LOW releases it. R26 (4.7k) holds the
 //! enable low before the firmware runs.
 //!
-//! REV 1 boards (the default build): INT is switched: GP19 is Q1's gate, and Q1 pulls INT low while
+//! REV 1 boards (feature `rev1`): INT is switched: GP19 is Q1's gate, and Q1 pulls INT low while
 //! it is high, so GP19 LOW asserts INT. R26 holds the gate high from U6, the
 //! TOH memory's 3.3 V regulator (on the phone's 5 V only); GP19 is open-drain
 //! (driven low or released, never driven high, which would back-feed U6 / U5
@@ -56,7 +56,7 @@ use crate::mailbox::{self, MAX_MESSAGE};
 pub const PROTOCOL_VERSION: u8 = 2;
 pub const FIRMWARE_NAME: &str = "TOH template firmware";
 /// How long one INT pulse lasts. Not yet checked against the phone's input
-/// (FETs and resistors before the SoC, Tomi): check on the bench.
+/// (FETs and resistors before the SoC): check on the bench.
 pub const INT_PULSE: Duration = Duration::from_millis(1);
 pub const EVENT_BUTTON: u8 = 0x01;
 
@@ -187,25 +187,25 @@ pub async fn io(button: Input<'static>, phone_5v: Input<'static>, mut int: Flex<
 
 /// REV 1: open-drain, GP19 driven low asserts INT (Q1 off). Never driven high
 /// (see main.rs).
-#[cfg(not(feature = "rev2"))]
+#[cfg(feature = "rev1")]
 fn assert_int(int: &mut Flex<'static>) {
     int.set_as_output();
 }
 
 /// REV 1: released, R26 holds Q1 on: INT low.
-#[cfg(not(feature = "rev2"))]
+#[cfg(feature = "rev1")]
 fn release_int(int: &mut Flex<'static>) {
     int.set_as_input();
 }
 
 /// REV 2: push-pull into U8's enable, high asserts INT.
-#[cfg(feature = "rev2")]
+#[cfg(not(feature = "rev1"))]
 fn assert_int(int: &mut Flex<'static>) {
     int.set_high();
 }
 
 /// REV 2: low, U8 off: INT low through R22.
-#[cfg(feature = "rev2")]
+#[cfg(not(feature = "rev1"))]
 fn release_int(int: &mut Flex<'static>) {
     int.set_low();
 }

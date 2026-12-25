@@ -8,7 +8,7 @@ The Jolla Phone (2026) takes add-ons on its back called The Other Half, or TOH. 
 
 ![The board with the Pico 2](board/output/with-pico2/renders/front.png)
 
-> **Status (November 2026):** the first boards are being tested for the first time (bring-up). The firmware, service and app run with the virtual cover, both on a computer and on the phone. They have also run on real hardware: an earlier test board with a Pico 2, on a Jolla Phone (2026). The phone identified it, and the app read the firmware and switched its LED. [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) lists what's being checked.
+> **Status (December 2026):** the production board is REV 2 ("REV 2" on its back). It fixes what the first test boards (REV 1) showed in bring-up: see [docs/HARDWARE.md](docs/HARDWARE.md), "What changed in REV 2". The firmware builds for REV 2 by default. The firmware, service and app run with the virtual cover, both on a computer and on the phone. They have also run on real hardware: an earlier test board with a Pico 2, on a Jolla Phone (2026). The phone identified it, and the app read the firmware and switched its LED. [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) lists what's being checked.
 
 ## What you get
 
@@ -18,7 +18,7 @@ You attach the board to the back of the phone with two M1.4 × 3 mm screws, whic
 - the TOH memory, the chip the phone reads to identify a cover;
 - a button, an LED and a reset button;
 - sockets for 16 GPIOs, two analogue inputs, power (3.3 V and VSYS) and SWD;
-- a Qwiic connector on the phone's I²C bus.
+- a Qwiic connector on the phone's I²C bus, which two solder jumpers can hand over to the Pico.
 
 The kit has no cover, but `board/mech/` has a 3D-printable one you can adapt. You need a micro-USB cable.
 
@@ -102,7 +102,7 @@ The other TOH designs and their 3D models are at [sailfishos/toh-designs](https:
 
 The board, the cover, the generator and the software are under BSD-3-Clause, Copyright (c) 2026 Jolla Mobile Ltd (`LICENSES/BSD-3-Clause.txt`). The other TOH designs and Symbiosis use the same licence.
 
-The board's own footprints and symbols (`board/lib/`) are partly derived from KiCad's libraries. Those are CC-BY-SA 4.0, with an exception that lets you use them in a design under any licence. The board also refers to KiCad's 3D models. The Jolla logo on the back of the board is Jolla's trademark: remove it from a board of your own.
+The board's own footprints and symbols (`board/lib/`) are partly derived from KiCad's libraries. Those are CC-BY-SA 4.0, with an exception that lets you use them in a design under any licence. The board also refers to KiCad's 3D models. The Jolla logo on the back of the board is Jolla's trademark: remove it from a board of your own. The Qwiic logo beside J3 is SparkFun's artwork (`board/lib/vendor/`, see its README): SparkFun lets anyone print it on a board with a standard Qwiic connector, without royalties or attribution.
 
 Third-party parts keep their own licences, listed in `LICENSES/THIRD-PARTY.txt`:
 - the Rust crates the firmware and the phone binaries are built from;

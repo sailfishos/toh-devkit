@@ -5,13 +5,325 @@
 	(uuid "d58fb5ec-5059-5046-a5c0-a6f7d6454989")
 	(paper "A3")
 	(title_block
-		(title "Pico 2 development TOH (toh-pico2-dev2)")
+		(title "The Other Half devkit (Pico 2)")
 		(date "2026-11-15")
-		(rev "PICO-DEV2-1")
+		(rev "PICO-DEV2-2")
 		(company "Jolla")
-		(comment 1 "host = Raspberry Pi Pico 2 module (castellated); toh-pico2 board and outline")
+		(comment 1 "host = Raspberry Pi Pico 2 module (castellated)")
 	)
 	(lib_symbols
+		(symbol "74xGxx:74LVC1G126"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 2.54 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74LVC1G126"
+				(at 2.54 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Single Gate Buff Tri-State LVC CMOS"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT* SG-*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "74LVC1G126_0_1"
+				(polyline
+					(pts
+						(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "74LVC1G126_1_1"
+				(pin input line
+					(at 0 10.16 270)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 0 0)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 12.7 0 180)
+					(length 7.62)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 10.16 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -2234,6 +2546,195 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Jumper:SolderJumper_2_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Bridged"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Bridged*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_0_1"
+				(rectangle
+					(start -0.508 0.508)
+					(end 0.508 -0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 1.016) (xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016) (xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Jumper:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -3102,318 +3603,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "Transistor_FET:AO3400A"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "Q"
-				(at 5.08 1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "AO3400A"
-				(at 5.08 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-				(at 5.08 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "N-Channel MOSFET"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOT?23*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "AO3400A_0_1"
-				(polyline
-					(pts
-						(xy 0.254 1.905) (xy 0.254 -1.905)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 0) (xy -2.54 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 2.286) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 0.508) (xy 0.762 -0.508)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.27) (xy 0.762 -2.286)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 1.651 0)
-					(radius 2.794)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 2.54) (xy 2.54 1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(circle
-					(center 2.54 -1.778)
-					(radius 0.254)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.921 0.381) (xy 3.683 0.381)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "AO3400A_1_1"
-				(pin input line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "G"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5192,7 +5381,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Phone interface (JP2601 spec): pogo 7 = 5 V out (1 A software limit, 2 A hardware: the board carries 2 A) powers everything; pogo 1 (charging input, power into the phone) to J4 for experiments.\nI2C is 3.3 V, the phone is the controller: NO pull-ups on the TOH.\nTOH memory: U5, a 24C16 EEPROM at 0x50-0x57 (8-bit addressed, 256-byte blocks) -> ID resistor 10 k 1 %; the Pico's own target is at 0x58.\nINT: R21 2.7k from U6's 3.3 V (on the phone's 5 V only) / R22 2.7k (1.65 V, spec max 1.8 V); Q1 pulls it low while its gate is high, so an unpowered phone's INT is never driven.\nR26 10k holds the gate at U6's 3.3 V (from the phone's 5 V): INT low (the spec's default) until GP19 drives low to assert it, also before the Pico runs or without one.\nD3-D6 (ESD5Z5.0, one TVS per line, cathode on the line) clamp the exposed pogo lines INT/SDA/SCL/+5V, right above the pogo pads.\nAll parts are on the top side; the TVS diodes and R20 sit on the pogo tongue, right above the pogo pads."
+	(text "Phone interface (JP2601 spec): pogo 7 = 5 V out (1 A software limit, 2 A hardware: the board carries 2 A) powers everything; pogo 1 (charging input, power into the phone) to J4 for experiments.\nI2C is 3.3 V, the phone is the controller: NO pull-ups on the TOH.\nTOH memory: U5, a 24C16 EEPROM at 0x50-0x57 (8-bit addressed, 256-byte blocks) -> ID resistor 10 k 1 %; the Pico's own target is at 0x58.\nINT (REV 2): R22 2.7k to GND holds it low (the spec's default, and how the phone sees the TOH attach). U8 (74LVC1G126, on U6's 3.3 V, the phone's 5 V only) drives it to 1.65 V through R21 2.7k\nonly while GP19 is high (U8's enable and input); R26 4.7k holds the enable low: off unpowered, at power-up, and with the Pico absent, unflashed or unpowered.\nD3-D6 (ESD5Z5.0, one TVS per line, cathode on the line) clamp the exposed pogo lines INT/SDA/SCL/+5V, right above the pogo pads.\nAll parts are on the top side; the TVS diodes and R20 sit on the pogo tongue, right above the pogo pads (R30: an 0805 spare in parallel with R20, not fitted)."
 		(exclude_from_sim no)
 		(at 25.4 264.16 0)
 		(effects
@@ -5203,7 +5392,7 @@
 		)
 		(uuid "57a46b90-317b-5e49-93b2-354f12d56bb8")
 	)
-	(text "SWD on J1: Raspberry Pi's 3-pin JST debug connector (as on the Pico H).\nBOOTSEL and USB are on the Pico; SW2 resets it (RUN).\nJ2: 3V3 / GND / VSYS, in line with the Pico's north pad row. 3V3 is U7, a buck from VSYS: up to 1 A, also\nwithout a Pico (not the Pico's 3V3(OUT)). VSYS: the phone's 5 V after D1, or USB.\nJ3: Qwiic (GND, 3V3, SDA, SCL) on the phone's bus at the west edge.\nJ5 / J6: female headers on the Pico's pins 1-10 / 11-20. SW1 (GP16) and D2 (GP18): the cover's button and light."
+	(text "SWD on J1: Raspberry Pi's 3-pin JST debug connector (as on the Pico H).\nBOOTSEL and USB are on the Pico; SW2 resets it (RUN).\nJ2: 3V3 / GND / VSYS, in line with the Pico's north pad row. 3V3 is U7, a buck from VSYS: up to 1 A, also\nwithout a Pico (not the Pico's 3V3(OUT)). VSYS: the phone's 5 V after D1, or USB.\nJ3: Qwiic (GND, 3V3, SDA, SCL) on the phone's bus at the west edge.\nJ5 / J6: female headers on the Pico's pins 1-10 / 11-20. SW1 (GP16) and D2 (GP18): the board's button and LED."
 		(exclude_from_sim no)
 		(at 228.6 175.26 0)
 		(effects
@@ -5214,7 +5403,7 @@
 		)
 		(uuid "5ea1182c-b334-5548-ad0e-9a401b1e8a43")
 	)
-	(text "Pico 2 development TOH for the Jolla Phone (2026) - JP2601 TOH interface.  Host: Raspberry Pi Pico 2 (RP2350A), castellated, hand-soldered.\ntoh-pico2 (rev PICO-1) with the SEC1210 block and the card socket removed; board outline unchanged.\nU1 = Raspberry Pi Pico 2: not a JLC part, bought separately and soldered by its castellated edge. D1 feeds VSYS from +5V,\nso the Pico's own USB (VBUS -> VSYS) can't drive the phone's 5 V pin."
+	(text "The Other Half devkit for the Jolla Phone (2026) - JP2601 TOH interface.  Host: Raspberry Pi Pico 2 (RP2350A), castellated.\nU1 = Raspberry Pi Pico 2: placed by JLC in the with-pico2 kit, soldered by hand in the without-pico2 one. D1 feeds VSYS from +5V,\nso the Pico's own USB (VBUS -> VSYS) can't drive the phone's 5 V pin."
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects
@@ -5225,7 +5414,7 @@
 		)
 		(uuid "83ef05ec-37b1-5d7d-8914-086c98297749")
 	)
-	(text "Phone I2C on I2C0: GP20 = SDA, GP21 = SCL (0x50: TOH memory U5; toh-pico2 used GP4/GP5,\nthe same block); pull-ups on the phone only. INT on GP19 (low = assert, through Q1), phone 5 V sense on GP28.\nHeaders carry GP0-GP15; GP17, GP22, GP26, GP27 are free pads."
+	(text "Phone I2C on I2C0: GP20 = SDA, GP21 = SCL (0x50: TOH memory U5);\npull-ups on the phone only. INT on GP19 (high = assert, through U8), phone 5 V sense on GP28.\nHeaders carry GP0-GP15; GP17, GP22, GP26, GP27 are free pads."
 		(exclude_from_sim no)
 		(at 228.6 22.86 0)
 		(effects
@@ -5332,6 +5521,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 64.77) (xy 127 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0be691d1-5e8f-52e9-ab9a-5eb9d67f3348")
+	)
+	(wire
+		(pts
 			(xy 35.56 104.14) (xy 33.02 104.14)
 		)
 		(stroke
@@ -5359,6 +5558,16 @@
 			(type default)
 		)
 		(uuid "0d463551-27cc-55da-a435-78485e95fb2f")
+	)
+	(wire
+		(pts
+			(xy 157.48 232.41) (xy 157.48 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "145abbf1-1230-5ec6-aade-36bf8bd8a3e1")
 	)
 	(wire
 		(pts
@@ -5392,16 +5601,6 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 87.63) (xy 119.38 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "189d5a92-879b-55ba-a959-1ce0c7b58cc6")
-	)
-	(wire
-		(pts
 			(xy 294.64 124.46) (xy 292.1 124.46)
 		)
 		(stroke
@@ -5419,6 +5618,16 @@
 			(type default)
 		)
 		(uuid "19e69535-4afe-5415-81e4-22862b68d0dd")
+	)
+	(wire
+		(pts
+			(xy 312.42 205.74) (xy 312.42 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1afdb1b9-aad3-54c5-b985-4290687f9848")
 	)
 	(wire
 		(pts
@@ -5489,6 +5698,16 @@
 			(type default)
 		)
 		(uuid "28fb89de-af19-5b0e-85b1-0973874f444b")
+	)
+	(wire
+		(pts
+			(xy 101.6 106.68) (xy 101.6 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "295b7196-3971-5d4e-bcc8-16e883ff5646")
 	)
 	(wire
 		(pts
@@ -5582,6 +5801,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 123.19) (xy 50.8 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "352f738b-2729-5306-8614-25e692488665")
+	)
+	(wire
+		(pts
 			(xy 142.24 137.16) (xy 139.7 137.16)
 		)
 		(stroke
@@ -5639,6 +5868,16 @@
 			(type default)
 		)
 		(uuid "3ce5361d-1f13-5195-be8f-f9831d1d9ace")
+	)
+	(wire
+		(pts
+			(xy 55.88 147.32) (xy 58.42 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e00650c-8d5a-5b0a-b96a-22827eb2ec52")
 	)
 	(wire
 		(pts
@@ -5772,16 +6011,6 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 80.01) (xy 119.38 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5df54034-4a0c-5975-9ae7-89222d2d96ad")
-	)
-	(wire
-		(pts
 			(xy 123.19 205.74) (xy 120.65 205.74)
 		)
 		(stroke
@@ -5802,13 +6031,13 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 99.06) (xy 96.52 99.06)
+			(xy 210.82 88.9) (xy 213.36 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63390a52-3359-5c5c-a42f-bc4140d3efeb")
+		(uuid "67bd406c-478c-57f7-9e45-e85d6e689253")
 	)
 	(wire
 		(pts
@@ -5922,6 +6151,26 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 86.36) (xy 106.68 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74c5e470-33a6-59db-9ca1-7ed139fdd682")
+	)
+	(wire
+		(pts
+			(xy 200.66 88.9) (xy 198.12 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "765ca923-f17e-5898-b971-675cdca1c155")
+	)
+	(wire
+		(pts
 			(xy 317.5 234.95) (xy 317.5 237.49)
 		)
 		(stroke
@@ -5959,6 +6208,16 @@
 			(type default)
 		)
 		(uuid "7ede5dfb-debf-5f57-bc4f-e744e9d89a1e")
+	)
+	(wire
+		(pts
+			(xy 266.7 205.74) (xy 266.7 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81fed8c7-9ecb-5fae-bb67-ace5e047f999")
 	)
 	(wire
 		(pts
@@ -6002,6 +6261,16 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 120.65) (xy 119.38 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86c2a424-3c4c-5205-8c03-78898c354112")
+	)
+	(wire
+		(pts
 			(xy 172.72 256.54) (xy 170.18 256.54)
 		)
 		(stroke
@@ -6029,6 +6298,16 @@
 			(type default)
 		)
 		(uuid "89985185-5e86-50a3-b2bb-f82732b12b27")
+	)
+	(wire
+		(pts
+			(xy 101.6 86.36) (xy 101.6 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a395a77-ccf2-5a83-8a64-2c2701d750d5")
 	)
 	(wire
 		(pts
@@ -6069,6 +6348,16 @@
 			(type default)
 		)
 		(uuid "901294b0-9cb4-5bfd-8f3a-85eb1ec4db2f")
+	)
+	(wire
+		(pts
+			(xy 243.84 205.74) (xy 243.84 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92d866c7-4894-544d-8256-2ceed69b0d54")
 	)
 	(wire
 		(pts
@@ -6149,6 +6438,16 @@
 			(type default)
 		)
 		(uuid "9a881288-f928-52dc-ac5b-ee8447c36d44")
+	)
+	(wire
+		(pts
+			(xy 210.82 101.6) (xy 213.36 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ca59533-2c1d-5779-96b0-65dcbe8fc6e5")
 	)
 	(wire
 		(pts
@@ -6302,6 +6601,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 147.32) (xy 43.18 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b38ee94f-584d-5091-a5d0-2516ad436f7a")
+	)
+	(wire
+		(pts
 			(xy 238.76 127) (xy 236.22 127)
 		)
 		(stroke
@@ -6322,23 +6631,13 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 104.14) (xy 106.68 106.68)
+			(xy 119.38 96.52) (xy 121.92 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b66546f8-15a5-50c0-97de-fb12aeb329a8")
-	)
-	(wire
-		(pts
-			(xy 106.68 93.98) (xy 106.68 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b66dc7b3-99a8-5d9b-a18b-4b05b72b2d64")
+		(uuid "ba5dd2ab-00cd-593f-ac64-839a33c64d55")
 	)
 	(wire
 		(pts
@@ -6372,6 +6671,26 @@
 	)
 	(wire
 		(pts
+			(xy 147.32 243.84) (xy 147.32 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bda03c99-e4f0-5471-9e7a-755a1037abe7")
+	)
+	(wire
+		(pts
+			(xy 119.38 113.03) (xy 119.38 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be7966b2-067a-518a-b82f-18cad98a93d2")
+	)
+	(wire
+		(pts
 			(xy 269.24 223.52) (xy 266.7 223.52)
 		)
 		(stroke
@@ -6399,6 +6718,26 @@
 			(type default)
 		)
 		(uuid "c274e614-1426-5369-8ffa-e7a9f156ea00")
+	)
+	(wire
+		(pts
+			(xy 147.32 251.46) (xy 147.32 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2adc7f4-7c3a-5f31-81d8-c6cfefeb375d")
+	)
+	(wire
+		(pts
+			(xy 157.48 240.03) (xy 157.48 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5bdec2e-aa53-54ba-b7c3-f8b6956b9227")
 	)
 	(wire
 		(pts
@@ -6452,6 +6791,16 @@
 	)
 	(wire
 		(pts
+			(xy 200.66 101.6) (xy 198.12 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2bb7c57-76c3-5e27-a481-afb5bb74943b")
+	)
+	(wire
+		(pts
 			(xy 332.74 234.95) (xy 332.74 237.49)
 		)
 		(stroke
@@ -6472,6 +6821,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 130.81) (xy 50.8 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5459819-f2a6-50bb-8851-19b5282f0343")
+	)
+	(wire
+		(pts
 			(xy 63.5 105.41) (xy 63.5 107.95)
 		)
 		(stroke
@@ -6479,6 +6838,26 @@
 			(type default)
 		)
 		(uuid "d814dcb3-c6cc-5b72-bf3c-d38f63ec5413")
+	)
+	(wire
+		(pts
+			(xy 289.56 205.74) (xy 289.56 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9fdf7a6-da08-5f27-9ada-b451ea2b6ce7")
+	)
+	(wire
+		(pts
+			(xy 127 72.39) (xy 127 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dabdfcca-6f4d-5444-9cfb-b7a3e3809ede")
 	)
 	(wire
 		(pts
@@ -6529,6 +6908,16 @@
 			(type default)
 		)
 		(uuid "def2c4c1-6ac0-5cc9-b24c-3f0b4707f85a")
+	)
+	(wire
+		(pts
+			(xy 91.44 96.52) (xy 88.9 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df526244-4d6f-52fc-af3e-ad60416b313f")
 	)
 	(wire
 		(pts
@@ -6700,15 +7089,15 @@
 		)
 		(uuid "01c90bea-5d1e-5d84-b125-7de125803677")
 	)
-	(label "I2C_SCL"
-		(at 236.22 134.62 180)
+	(label "QW_SCL"
+		(at 213.36 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "03555708-a778-572f-a772-a3bfac9ed450")
+		(uuid "031d311b-3aaf-549a-a75d-f43ba82d5c34")
 	)
 	(label "RUN"
 		(at 170.18 256.54 180)
@@ -6770,16 +7159,6 @@
 		)
 		(uuid "0c5b1148-c214-538d-9658-a2d092393df7")
 	)
-	(label "INT_DRV"
-		(at 119.38 90.17 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0eb1b4cd-e0a2-5fed-aa19-179b3940ce61")
-	)
 	(label "I2C_SCL"
 		(at 127 236.22 0)
 		(effects
@@ -6820,6 +7199,36 @@
 		)
 		(uuid "15f74059-7357-5eca-bf54-9b6a63efb2cb")
 	)
+	(label "MEM_SDA"
+		(at 127 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1a471900-77ab-5576-a926-925ef9ea6fe8")
+	)
+	(label "INT_DRV"
+		(at 88.9 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1eb7fa08-1cee-5b4e-bdfa-66df0c1a5f1b")
+	)
+	(label "3V3_MEM"
+		(at 127 62.23 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1f0deab8-0649-527b-98fc-ef41487f02d5")
+	)
 	(label "GP6"
 		(at 292.1 124.46 180)
 		(effects
@@ -6830,15 +7239,15 @@
 		)
 		(uuid "24650217-d1c9-593d-bf87-831b5c5f4de9")
 	)
-	(label "3V3_MEM"
-		(at 88.9 64.77 90)
+	(label "I2C_SCL"
+		(at 198.12 88.9 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "24e6adf2-1474-53af-9d16-48c331e2d1cd")
+		(uuid "28ecce33-4271-5f4e-94c7-8d8770e7040d")
 	)
 	(label "GP18"
 		(at 190.5 119.38 0)
@@ -6920,6 +7329,16 @@
 		)
 		(uuid "3a5c9c5e-af99-5ba9-9116-8d5bbe0a3887")
 	)
+	(label "MEM_SDA"
+		(at 58.42 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3ba38d44-1291-50b5-b1d7-c439c15a2d3c")
+	)
 	(label "GP9"
 		(at 292.1 139.7 180)
 		(effects
@@ -6950,15 +7369,45 @@
 		)
 		(uuid "42b15284-9760-57ba-b078-39f70e712294")
 	)
-	(label "TOH_INT"
-		(at 106.68 91.44 90)
+	(label "QW_SCL"
+		(at 266.7 208.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "436115d0-42e6-562e-8373-d2f21745d508")
+	)
+	(label "RUN"
+		(at 147.32 241.3 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "45acb1da-8102-5561-b117-e20ed1a4cdeb")
+		(uuid "46ef0769-fa16-5619-8bf4-3a371d4e2a21")
+	)
+	(label "QW_SDA"
+		(at 243.84 208.28 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "48e47a8a-0af3-5d4d-bfe0-4ff1afa768bf")
+	)
+	(label "INT_OUT"
+		(at 88.9 64.77 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4ae52b53-443c-5294-a2ce-56bbc415a8c1")
 	)
 	(label "GP26"
 		(at 213.36 63.5 0)
@@ -7090,6 +7539,16 @@
 		)
 		(uuid "67f09818-f93c-5a6b-b320-539365cd81ee")
 	)
+	(label "QW_SDA"
+		(at 236.22 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6a9230f3-f0a3-50c1-9508-95118ab832d8")
+	)
 	(label "TOH_INT"
 		(at 76.2 95.25 90)
 		(effects
@@ -7099,6 +7558,16 @@
 			(justify left)
 		)
 		(uuid "6dce58c7-20da-5a45-a886-19201adf0ca7")
+	)
+	(label "INT_OUT"
+		(at 121.92 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6f8c0b80-c3e9-5f59-ab83-bc4f1936d752")
 	)
 	(label "3V3_MEM"
 		(at 139.7 234.95 90)
@@ -7119,16 +7588,6 @@
 			(justify right)
 		)
 		(uuid "73193803-c769-57da-9163-12d5a393b737")
-	)
-	(label "I2C_SDA"
-		(at 127 233.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "740e0105-c3bc-574e-b372-186a7e852a0a")
 	)
 	(label "GP7"
 		(at 139.7 129.54 180)
@@ -7169,6 +7628,16 @@
 			(justify right)
 		)
 		(uuid "7d376799-7c19-537f-82b9-ab0789074e7d")
+	)
+	(label "INT_DRV"
+		(at 119.38 123.19 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7f0198f8-b7d4-5837-833b-af6dec3067fc")
 	)
 	(label "GP1"
 		(at 139.7 114.3 180)
@@ -7230,16 +7699,6 @@
 		)
 		(uuid "92f82fe7-b02d-59f1-8ded-a198199e251b")
 	)
-	(label "3V3_MEM"
-		(at 119.38 77.47 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "93e11769-b2a6-5622-b325-57a48878cc6f")
-	)
 	(label "VSYS"
 		(at 160.02 86.36 90)
 		(effects
@@ -7279,6 +7738,16 @@
 			(justify left)
 		)
 		(uuid "9d34af68-ec3f-5716-a370-6c7978e7c3ed")
+	)
+	(label "3V3_MEM"
+		(at 101.6 83.82 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9f1ed3a6-4812-5c12-9d18-73d44f848525")
 	)
 	(label "GP2"
 		(at 139.7 116.84 180)
@@ -7320,6 +7789,16 @@
 		)
 		(uuid "a7dcc76a-735d-5f56-986f-1eeb4dee2078")
 	)
+	(label "GP16"
+		(at 157.48 229.87 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aaf6962d-2392-5896-9a39-16c575c4f19a")
+	)
 	(label "GP11"
 		(at 292.1 147.32 180)
 		(effects
@@ -7359,16 +7838,6 @@
 			(justify right)
 		)
 		(uuid "b38a0791-3d40-580e-817d-ba763f3ee6c5")
-	)
-	(label "I2C_SDA"
-		(at 236.22 132.08 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b3fc2265-1281-56c0-bbe8-223ebeab688d")
 	)
 	(label "P5V_SENSE"
 		(at 114.3 179.07 270)
@@ -7450,15 +7919,15 @@
 		)
 		(uuid "c2ff8667-3236-5343-8981-7ceab2eeeb1a")
 	)
-	(label "INT_DRV"
-		(at 96.52 99.06 180)
+	(label "QW_SCL"
+		(at 236.22 134.62 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "c48602e9-f6ba-500a-9ca0-685689c97e6d")
+		(uuid "c6415aee-2480-5f06-a70b-4de8def857db")
 	)
 	(label "VSYS"
 		(at 236.22 160.02 180)
@@ -7489,6 +7958,26 @@
 			(justify right)
 		)
 		(uuid "c9b21702-1bdd-5295-9190-d0294402064c")
+	)
+	(label "I2C_SDA"
+		(at 198.12 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "caa4ebc4-e6d3-5f8c-9295-69592736e4ea")
+	)
+	(label "QW_SDA"
+		(at 213.36 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cbe462df-a31d-5413-8950-b2a400e9a3ad")
 	)
 	(label "VSYS"
 		(at 120.65 205.74 180)
@@ -7529,6 +8018,16 @@
 			(justify right)
 		)
 		(uuid "d10efda1-c3a3-5255-8b03-1d5d7c770463")
+	)
+	(label "INT_DRV"
+		(at 106.68 83.82 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d13c4619-cb0f-5b88-92a5-90f2f00937e2")
 	)
 	(label "GP10"
 		(at 139.7 137.16 180)
@@ -7590,6 +8089,16 @@
 		)
 		(uuid "e92c576b-fdda-5f04-bd83-b9fa9e726cb4")
 	)
+	(label "TOH_ID"
+		(at 50.8 120.65 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e9e14cee-6c05-514d-93b2-256acc39ebd7")
+	)
 	(label "GP6"
 		(at 139.7 127 180)
 		(effects
@@ -7619,6 +8128,16 @@
 			(justify right)
 		)
 		(uuid "ff27cff1-50dd-52ab-ae47-16129531122c")
+	)
+	(label "I2C_SDA"
+		(at 43.18 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fffe6c08-012d-555d-a687-930f853a745c")
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
@@ -7734,7 +8253,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 76.2 107.95 0)
+		(at 50.8 133.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7744,7 +8263,7 @@
 		(dnp no)
 		(uuid "067c55e4-ff29-5323-9eb1-0d30579c6e08")
 		(property "Reference" "#PWR004"
-			(at 76.2 107.95 0)
+			(at 50.8 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7755,7 +8274,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 76.2 111.76 0)
+			(at 50.8 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7787,7 +8306,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 76.2 107.95 0)
+			(at 50.8 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7933,7 +8452,7 @@
 				)
 			)
 		)
-		(property "Value" "TS-1109S-C-H"
+		(property "Value" "TS-1187A-B-A-B"
 			(at 177.8 252.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7943,7 +8462,7 @@
 				)
 			)
 		)
-		(property "Footprint" "toh_pico2_dev2:SW_Push_4.5x4.5mm_H7mm_SMD_TS-1109S"
+		(property "Footprint" "toh_pico2_dev2:SW_Push_5.1x5.1mm_H1.5mm_SMD_TS-1187A"
 			(at 177.8 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -7975,7 +8494,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS-1109S-C-H"
+		(property "MPN" "TS-1187A-B-A-B"
 			(at 177.8 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -7997,7 +8516,7 @@
 				)
 			)
 		)
-		(property "Note" "the Pico's reset: RUN (pin 30) to GND. Through a window in the cover, like SW1; with BOOTSEL (also reachable through the cover) held, it restarts into the USB bootloader"
+		(property "Note" "the Pico's reset: RUN (pin 30) to GND. Through the cover with a plunger, like SW1; with BOOTSEL (also reachable through the cover) held, it restarts into the USB bootloader"
 			(at 177.8 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -8008,7 +8527,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C318908"
+		(property "LCSC Part #" "C318884"
 			(at 177.8 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -8111,8 +8630,178 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 243.84 205.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0f0917bc-194d-5e72-83e3-4ee1b81cf9cc")
+		(property "Reference" "TP1"
+			(at 245.75 201.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "QW_SDA"
+			(at 245.75 203.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 243.84 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 243.84 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 243.84 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "969e3f5c-9cd3-50db-aa4c-213bb51a1cd0")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 50.8 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(fields_autoplaced yes)
+		(uuid "0fc0c82f-8549-5155-8c4c-0afd0b457f9d")
+		(property "Reference" "R30"
+			(at 53.34 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DNP (ID, 0805)"
+			(at 53.34 128.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 50.8 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "not fitted: a larger footprint in parallel with R20, for your own ID resistor (lift R20 first). The phone reads the TOH type from the ID resistor (JP2601)"
+			(at 50.8 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bb698701-88a2-5cb4-b442-c5f8192d0f7d")
+		)
+		(pin "2"
+			(uuid "29c0fd65-9362-5790-8cb4-177f9bf29e58")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 292.1 109.22 270)
+		(at 332.74 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8120,9 +8809,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "187db795-a9e3-537b-a1a9-ae557085e070")
-		(property "Reference" "#PWR033"
-			(at 292.1 109.22 0)
+		(uuid "12aa20c5-edcb-53ab-9b6e-9da3cdfd5940")
+		(property "Reference" "#PWR049"
+			(at 332.74 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8133,7 +8822,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 287 109.22 90)
+			(at 332.74 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8165,7 +8854,83 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 109.22 0)
+			(at 332.74 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d89cbce1-ac39-5c9e-a1e1-93b46fa269f6")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "#PWR049")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 243.84 142.24 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "187db795-a9e3-537b-a1a9-ae557085e070")
+		(property "Reference" "#PWR033"
+			(at 243.84 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 243.84 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 243.84 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8187,8 +8952,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 289.56 205.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1ed7c183-b8b6-5899-a2c1-111cb331f213")
+		(property "Reference" "TP3"
+			(at 291.46 201.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 291.46 203.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "toh_pico2_dev2:WirePad_SMD_2.2x1.8"
+			(at 289.56 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 289.56 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "714977ec-318a-5948-b366-b2a4082609fb")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 95.25 149.86 90)
+		(at 95.25 129.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8198,7 +9041,7 @@
 		(dnp no)
 		(uuid "1fa4cf30-cf40-5c0d-8794-e14566ef4504")
 		(property "Reference" "#PWR022"
-			(at 95.25 149.86 0)
+			(at 95.25 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8209,7 +9052,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 100.35 149.86 90)
+			(at 100.35 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8241,7 +9084,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 95.25 149.86 0)
+			(at 95.25 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8264,7 +9107,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 149.86 90)
+		(at 45.72 247.65 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8274,7 +9117,7 @@
 		(dnp no)
 		(uuid "24a7c96d-73de-5170-b97f-2ce42218be1a")
 		(property "Reference" "#PWR014"
-			(at 190.5 149.86 0)
+			(at 45.72 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8285,7 +9128,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 195.6 149.86 90)
+			(at 45.72 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8317,7 +9160,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 190.5 149.86 0)
+			(at 45.72 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8645,7 +9488,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 63.5 246.38 0)
+		(at 119.38 110.49 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8655,7 +9498,7 @@
 		(dnp no)
 		(uuid "2c020779-7242-52c4-b342-0422b1f277ff")
 		(property "Reference" "#PWR008"
-			(at 63.5 246.38 0)
+			(at 119.38 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8666,7 +9509,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 63.5 250.19 0)
+			(at 119.38 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8698,7 +9541,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 246.38 0)
+			(at 119.38 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8721,7 +9564,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 106.68 106.68 0)
+		(at 76.2 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8731,7 +9574,7 @@
 		(dnp no)
 		(uuid "2f684719-d89f-59a7-988a-804aad9b9e24")
 		(property "Reference" "#PWR005"
-			(at 106.68 106.68 0)
+			(at 76.2 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8742,7 +9585,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 106.68 110.49 0)
+			(at 76.2 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8774,7 +9617,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 106.68 106.68 0)
+			(at 76.2 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8790,6 +9633,96 @@
 			(project "toh_pico2_dev2"
 				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
 					(reference "#PWR005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 205.74 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2fc7575e-79f3-55da-a4c6-ffa2dc987573")
+		(property "Reference" "JP4"
+			(at 205.74 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "QW-SCL"
+			(at 205.74 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "toh_pico2_dev2:SolderJumper-2_P1.3mm_Bridged_Pad0.9x0.9mm"
+			(at 205.74 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "solder jumper, bridged as delivered: the Qwiic connector's SCL on the phone's bus. Cut it (and JP5) to use Qwiic from the Pico (TP2)"
+			(at 205.74 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd539194-cb64-5b32-a647-c526c08e0ac2")
+		)
+		(pin "2"
+			(uuid "df1bd1c3-2bab-57f1-8c8e-ddf25e8724f1")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "JP4")
 					(unit 1)
 				)
 			)
@@ -8873,7 +9806,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 45.72 247.65 0)
+		(at 63.5 246.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8883,7 +9816,7 @@
 		(dnp no)
 		(uuid "32ba3d69-03ed-5c86-8a80-2cedf2a24887")
 		(property "Reference" "#PWR011"
-			(at 45.72 247.65 0)
+			(at 63.5 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8894,7 +9827,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 45.72 251.46 0)
+			(at 63.5 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8926,7 +9859,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 45.72 247.65 0)
+			(at 63.5 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9022,7 +9955,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C46635846"
+		(property "LCSC Part #" "C42379201"
 			(at 299.72 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -9250,7 +10183,7 @@
 				)
 			)
 		)
-		(property "Note" "1% needed (divider with R21). INT pull-down (spec: 1k..2.7k)"
+		(property "Note" "1% needed (divider with R21). INT pull-down (spec: 1k..2.7k, a resistor: a FET doesn't work): INT's resting state, and how the phone sees the TOH attach"
 			(at 76.2 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9526,7 +10459,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 127 179.07 0)
+		(at 190.5 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9536,7 +10469,7 @@
 		(dnp no)
 		(uuid "470fc40c-e32c-505e-85fb-972df4129ea0")
 		(property "Reference" "#PWR017"
-			(at 127 179.07 0)
+			(at 190.5 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9547,7 +10480,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 127 182.88 0)
+			(at 195.6 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9579,7 +10512,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 179.07 0)
+			(at 190.5 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9602,7 +10535,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 119.38 83.82 0)
+		(at 119.38 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9613,7 +10546,7 @@
 		(fields_autoplaced yes)
 		(uuid "4bc7cfa1-7947-515e-9a9c-c3854b690314")
 		(property "Reference" "R26"
-			(at 121.92 82.55 0)
+			(at 121.92 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9623,8 +10556,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 121.92 85.09 0)
+		(property "Value" "4.7k 1%"
+			(at 121.92 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9635,7 +10568,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 119.38 83.82 0)
+			(at 119.38 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9646,7 +10579,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 83.82 0)
+			(at 119.38 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9657,7 +10590,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 119.38 83.82 0)
+			(at 119.38 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9666,8 +10599,8 @@
 				)
 			)
 		)
-		(property "Note" "Q1's gate pull-up from the TOH memory's 3.3 V (U6, from the phone's 5 V): holds Q1 on (INT low, the spec's default) from the moment the phone's 5 V appears, before the Pico runs, unflashed or not fitted; GP19 overrides it. U6's output follows its input up to 3.3 V, so the gate rises with the 5 V"
-			(at 119.38 83.82 0)
+		(property "Note" "U8's enable pull-down (INT_DRV to GND): INT off unless the Pico drives GP19 high. At most 8.2k, against the RP2350's GPIO input erratum (E9)"
+			(at 119.38 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9677,8 +10610,8 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C25804"
-			(at 119.38 83.82 0)
+		(property "LCSC Part #" "C23162"
+			(at 119.38 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9704,8 +10637,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 114.3 246.38 0)
+		(lib_id "power:+3V3")
+		(at 289.56 208.28 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9713,9 +10646,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5f2a2614-422e-50b5-a27f-0d39c5f15361")
-		(property "Reference" "#PWR006"
-			(at 114.3 246.38 0)
+		(uuid "4cdda928-65b7-5b32-9a61-55b9a8c2c3f1")
+		(property "Reference" "#PWR051"
+			(at 289.56 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9725,8 +10658,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 114.3 250.19 0)
+		(property "Value" "+3V3"
+			(at 289.56 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9758,7 +10691,83 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 246.38 0)
+			(at 289.56 208.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "125d7354-5c8d-5679-aa64-405109cdcec5")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 101.6 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5f2a2614-422e-50b5-a27f-0d39c5f15361")
+		(property "Reference" "#PWR006"
+			(at 101.6 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 101.6 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9845,7 +10854,7 @@
 				)
 			)
 		)
-		(property "Note" "1% needed: the phone reads the ID from it. TOH ID: 8-bit addressed memory (256-byte blocks) at 0x50: U5"
+		(property "Note" "1% needed: the phone reads the ID from it. TOH ID: 8-bit addressed memory (256-byte blocks) at 0x50: U5. REV 2: out of the TVS row, below the lane vias with room round it to lift it; R30 beside it takes an 0805 of your own value"
 			(at 63.5 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9884,7 +10893,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 50.8 0)
+		(at 350.52 237.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9894,7 +10903,7 @@
 		(dnp no)
 		(uuid "642d5551-afcf-54b7-9d8c-f6f18345decc")
 		(property "Reference" "#PWR047"
-			(at 48.26 50.8 0)
+			(at 350.52 237.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9905,7 +10914,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 48.26 54.61 0)
+			(at 350.52 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9937,7 +10946,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 48.26 50.8 0)
+			(at 350.52 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9960,7 +10969,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 73.66 50.8 180)
+		(at 317.5 224.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9970,7 +10979,7 @@
 		(dnp no)
 		(uuid "65371734-2bc8-5607-81c8-88642b6ae839")
 		(property "Reference" "#PWR048"
-			(at 73.66 50.8 0)
+			(at 317.5 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9981,7 +10990,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 73.66 54.61 0)
+			(at 317.5 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10013,7 +11022,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 73.66 50.8 0)
+			(at 317.5 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10035,8 +11044,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 95.25 129.54 90)
+		(lib_id "power:+5V")
+		(at 114.3 166.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10046,7 +11055,7 @@
 		(dnp no)
 		(uuid "655e9446-8a81-5036-a916-6ff2828c1926")
 		(property "Reference" "#PWR019"
-			(at 95.25 129.54 0)
+			(at 114.3 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10056,8 +11065,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 100.35 129.54 90)
+		(property "Value" "+5V"
+			(at 114.3 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10089,7 +11098,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 95.25 129.54 0)
+			(at 114.3 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10185,7 +11194,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C46635846"
+		(property "LCSC Part #" "C42379201"
 			(at 299.72 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -10237,7 +11246,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 236.22 157.48 270)
+		(at 243.84 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10247,7 +11256,7 @@
 		(dnp no)
 		(uuid "6e76e3f9-d382-59c4-b541-50e0880d5294")
 		(property "Reference" "#PWR027"
-			(at 236.22 157.48 0)
+			(at 243.84 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10258,7 +11267,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.12 157.48 90)
+			(at 243.84 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10290,7 +11299,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 157.48 0)
+			(at 243.84 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10312,8 +11321,142 @@
 		)
 	)
 	(symbol
+		(lib_id "74xGxx:74LVC1G126")
+		(at 106.68 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6f2e32a0-f0c2-5cac-9fd7-3e392e0fc002")
+		(property "Reference" "U8"
+			(at 95.25 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74LVC1G126DBVR"
+			(at 95.25 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 106.68 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC1G126DBVR"
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "INT driver: single buffer, 3-state, active-high enable. A and OE both on GP19 (INT_DRV): GP19 high = output high = INT asserted, GP19 low / released = output off (R26 holds OE low). Powered from 3V3_MEM (the phone's 5 V only); I_off: its output floats while unpowered"
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C7834"
+			(at 106.68 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d56fe25-7bc9-5413-bdcd-9bb1ed4f5e58")
+		)
+		(pin "2"
+			(uuid "e9c05763-2372-5991-acc8-cf6876f9eacf")
+		)
+		(pin "3"
+			(uuid "7b50e46c-6bcb-57dd-87a7-f7f817420811")
+		)
+		(pin "4"
+			(uuid "695b93d2-4f64-53c0-895b-1fa76a88831c")
+		)
+		(pin "5"
+			(uuid "d4801241-a194-51da-a023-a6be78e73b0c")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
-		(at 236.22 129.54 90)
+		(at 236.22 154.94 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10323,7 +11466,7 @@
 		(dnp no)
 		(uuid "6f457d7c-b08f-5637-a95a-efcffa38b42b")
 		(property "Reference" "#PWR029"
-			(at 236.22 129.54 0)
+			(at 236.22 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10334,7 +11477,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 230.52 129.54 90)
+			(at 230.52 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10366,7 +11509,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 129.54 0)
+			(at 236.22 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10382,6 +11525,82 @@
 			(project "toh_pico2_dev2"
 				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
 					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 33.02 104.14 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7093b0b8-f9a1-5173-98c3-cefbe7f63777")
+		(property "Reference" "#PWR050"
+			(at 33.02 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 27.92 104.14 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 33.02 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "702753c4-9d92-5b4f-8ba3-060f517b9d72")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -10410,7 +11629,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 129.54 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10453,7 +11672,7 @@
 				)
 			)
 		)
-		(property "Note" "phone 5 V sense divider, bottom: ~2.5 V on GP28 while the phone supplies 5 V, 0 V when it doesn't (USB alone)"
+		(property "Note" "phone 5 V sense divider, bottom: ~2.5 V on GP28 while the phone supplies 5 V, 0 V when it doesn't (USB alone). 4.7k since REV 2 (was 10k): RP2350 erratum E9 can latch a digital input high when it is held low only through more than about 8.2 kOhm, and GP28 would then read 'phone on' with the phone off"
 			(at 127 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10464,7 +11683,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C25804"
+		(property "LCSC Part #" "C23162"
 			(at 127 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -10492,7 +11711,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 276.86 236.22 0)
+		(at 185.42 236.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10502,7 +11721,7 @@
 		(dnp no)
 		(uuid "7431d155-49e4-5820-873f-aca6fe09a5c8")
 		(property "Reference" "#PWR038"
-			(at 276.86 236.22 0)
+			(at 185.42 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10513,7 +11732,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 276.86 240.03 0)
+			(at 190.52 236.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10545,7 +11764,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 276.86 236.22 0)
+			(at 185.42 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10637,6 +11856,82 @@
 			(project "toh_pico2_dev2"
 				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
 					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 312.42 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7647a1c7-511b-5e34-93ec-387ed3c93e1b")
+		(property "Reference" "#PWR052"
+			(at 312.42 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 312.42 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 208.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "714faa8b-de13-52e6-bc8b-7699a1f9a4d2")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -10755,8 +12050,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 139.7 247.65 0)
+		(lib_id "power:+5V")
+		(at 53.34 236.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10766,7 +12061,7 @@
 		(dnp no)
 		(uuid "77bcd705-fab7-5861-840c-cf9bd512034d")
 		(property "Reference" "#PWR012"
-			(at 139.7 247.65 0)
+			(at 53.34 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10776,8 +12071,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 139.7 251.46 0)
+		(property "Value" "+5V"
+			(at 48.24 236.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10809,7 +12104,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 247.65 0)
+			(at 53.34 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10831,8 +12126,111 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 147.32 247.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7c5da5ce-2054-5db1-991b-fc9c68428930")
+		(property "Reference" "C10"
+			(at 149.86 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 149.86 248.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 147.32 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 147.32 247.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "across SW2 (RUN to GND): no spurious resets from ESD or the phone's 5 V coming up"
+			(at 147.32 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C14663"
+			(at 147.32 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c6a26e9e-9ae9-526b-a97e-9e3aed70400b")
+		)
+		(pin "2"
+			(uuid "4664af42-3162-5165-b57f-3c21362be708")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 256.54 234.95 0)
+		(at 147.32 254 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10842,7 +12240,7 @@
 		(dnp no)
 		(uuid "7d98470b-0d09-51ea-934c-dd018cba3cf2")
 		(property "Reference" "#PWR040"
-			(at 256.54 234.95 0)
+			(at 147.32 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10853,7 +12251,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 256.54 238.76 0)
+			(at 147.32 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10885,7 +12283,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 256.54 234.95 0)
+			(at 147.32 254 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10983,8 +12381,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 236.22 154.94 90)
+		(lib_id "power:GND")
+		(at 236.22 99.06 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10994,7 +12392,7 @@
 		(dnp no)
 		(uuid "8005cd43-e84c-5f01-b24a-908f6c28e4de")
 		(property "Reference" "#PWR026"
-			(at 236.22 154.94 0)
+			(at 236.22 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11004,8 +12402,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 230.52 154.94 90)
+		(property "Value" "GND"
+			(at 231.12 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11037,7 +12435,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 154.94 0)
+			(at 236.22 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11081,7 +12479,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 116.84 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11135,7 +12533,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C25804"
+		(property "LCSC Part #" "C23162"
 			(at 114.3 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -11464,8 +12862,111 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 157.48 236.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8467693a-e38b-59b0-a8a2-f77568810e45")
+		(property "Reference" "C11"
+			(at 160.02 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 160.02 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 157.48 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 236.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "across SW1 (GP16 to GND): hardware debounce / noise filter, ~5 ms with the internal pull-up"
+			(at 157.48 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C14663"
+			(at 157.48 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33e61d41-3321-5ba7-af77-74b047540b66")
+		)
+		(pin "2"
+			(uuid "53cbdd23-b07b-5f00-9731-22fc0258a959")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 236.22 99.06 270)
+		(at 95.25 139.7 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11475,7 +12976,7 @@
 		(dnp no)
 		(uuid "86bb25ce-bb46-5181-98b1-924fdd028ca2")
 		(property "Reference" "#PWR023"
-			(at 236.22 99.06 0)
+			(at 95.25 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11486,7 +12987,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.12 99.06 90)
+			(at 100.35 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11518,7 +13019,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 99.06 0)
+			(at 95.25 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11571,7 +13072,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Right"
+		(property "Footprint" "toh_pico2_dev2:PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Right"
 			(at 243.84 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -11614,7 +13115,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C46635839"
+		(property "LCSC Part #" "C42379196"
 			(at 243.84 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -11644,8 +13145,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 165.1 165.1 0)
+		(lib_id "power:+5V")
+		(at 45.72 234.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11655,7 +13156,7 @@
 		(dnp no)
 		(uuid "8ac55c08-1253-5f8d-89a6-17c737cbe3d4")
 		(property "Reference" "#PWR013"
-			(at 165.1 165.1 0)
+			(at 45.72 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11665,8 +13166,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 165.1 168.91 0)
+		(property "Value" "+5V"
+			(at 45.72 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11698,7 +13199,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 165.1 165.1 0)
+			(at 45.72 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11721,7 +13222,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 243.84 142.24 0)
+		(at 236.22 157.48 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11731,7 +13232,7 @@
 		(dnp no)
 		(uuid "90d50986-ee22-5915-a1cb-123e7d0659c7")
 		(property "Reference" "#PWR030"
-			(at 243.84 142.24 0)
+			(at 236.22 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11742,7 +13243,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 243.84 146.05 0)
+			(at 231.12 157.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11774,7 +13275,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 142.24 0)
+			(at 236.22 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11872,8 +13373,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 35.56 50.8 180)
+		(lib_id "power:+3V3")
+		(at 350.52 224.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11883,7 +13384,7 @@
 		(dnp no)
 		(uuid "9162fa2a-b329-572a-bc5a-c37789d59e97")
 		(property "Reference" "#PWR046"
-			(at 35.56 50.8 0)
+			(at 350.52 224.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11893,8 +13394,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 35.56 54.61 0)
+		(property "Value" "+3V3"
+			(at 350.52 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11926,7 +13427,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 35.56 50.8 0)
+			(at 350.52 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12022,7 +13523,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C46635839"
+		(property "LCSC Part #" "C42379196"
 			(at 243.84 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -12073,7 +13574,7 @@
 				)
 			)
 		)
-		(property "Value" "TS-1109S-C-H"
+		(property "Value" "TS-1187A-B-A-B"
 			(at 177.8 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12083,7 +13584,7 @@
 				)
 			)
 		)
-		(property "Footprint" "toh_pico2_dev2:SW_Push_4.5x4.5mm_H7mm_SMD_TS-1109S"
+		(property "Footprint" "toh_pico2_dev2:SW_Push_5.1x5.1mm_H1.5mm_SMD_TS-1187A"
 			(at 177.8 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -12115,7 +13616,7 @@
 				)
 			)
 		)
-		(property "MPN" "TS-1109S-C-H"
+		(property "MPN" "TS-1187A-B-A-B"
 			(at 177.8 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -12137,7 +13638,7 @@
 				)
 			)
 		)
-		(property "Note" "the cover's button: GP16 to GND (internal pull-up). 4.5 x 4.5 mm, 7 mm tall: 1.9 mm through the cover's plate"
+		(property "Note" "the cover's button: GP16 to GND (internal pull-up). 5.1 x 5.1 mm, 1.5 mm tall (flat): through the cover with a printed plunger"
 			(at 177.8 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -12148,7 +13649,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C318908"
+		(property "LCSC Part #" "C318884"
 			(at 177.8 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -12175,8 +13676,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 185.42 236.22 90)
+		(lib_id "power:+5V")
+		(at 35.56 50.8 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12184,9 +13685,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9ad7a1a7-0e03-5578-bda5-2f99d8b84242")
-		(property "Reference" "#PWR035"
-			(at 185.42 236.22 0)
+		(uuid "99a1f239-1216-5494-9a2d-c54a6789211a")
+		(property "Reference" "#PWR053"
+			(at 35.56 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12196,8 +13697,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 190.52 236.22 90)
+		(property "Value" "+5V"
+			(at 35.56 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12229,7 +13730,83 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 236.22 0)
+			(at 35.56 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ef234fb-de8a-571f-8edb-20ec0489d925")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 154.94 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ad7a1a7-0e03-5578-bda5-2f99d8b84242")
+		(property "Reference" "#PWR035"
+			(at 292.1 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 287 154.94 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 292.1 154.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12252,7 +13829,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 185.42 256.54 90)
+		(at 292.1 109.22 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12262,7 +13839,7 @@
 		(dnp no)
 		(uuid "9c19c405-6bcf-5c07-abf9-8ff4de5f73b6")
 		(property "Reference" "#PWR036"
-			(at 185.42 256.54 0)
+			(at 292.1 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12273,7 +13850,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 190.52 256.54 90)
+			(at 287 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12305,7 +13882,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 256.54 0)
+			(at 292.1 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12327,8 +13904,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 45.72 234.95 0)
+		(lib_id "power:GND")
+		(at 127 238.76 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12338,7 +13915,7 @@
 		(dnp no)
 		(uuid "9e0419be-d79e-5467-ae5d-d54d44c9f17a")
 		(property "Reference" "#PWR010"
-			(at 45.72 234.95 0)
+			(at 127 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12348,8 +13925,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 45.72 231.14 0)
+		(property "Value" "GND"
+			(at 132.1 238.76 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12381,7 +13958,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 45.72 234.95 0)
+			(at 127 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12403,8 +13980,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 114.3 166.37 0)
+		(lib_id "power:GND")
+		(at 165.1 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12414,7 +13991,7 @@
 		(dnp no)
 		(uuid "9e17269e-77c3-5f46-8534-60ef2c4f0d29")
 		(property "Reference" "#PWR016"
-			(at 114.3 166.37 0)
+			(at 165.1 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12424,8 +14001,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 114.3 162.56 0)
+		(property "Value" "GND"
+			(at 165.1 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12457,7 +14034,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 166.37 0)
+			(at 165.1 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12473,6 +14050,84 @@
 			(project "toh_pico2_dev2"
 				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
 					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 266.7 205.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9ec3b8c5-2432-5167-9c27-4b0fe1e828fb")
+		(property "Reference" "TP2"
+			(at 268.6 201.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "QW_SCL"
+			(at 268.6 203.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 266.7 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 266.7 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "691affaf-0acd-58e9-98a9-f1bacdff0fb9")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "TP2")
 					(unit 1)
 				)
 			)
@@ -12582,8 +14237,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 95.25 119.38 90)
+		(lib_id "power:+5V")
+		(at 133.35 205.74 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12593,7 +14248,7 @@
 		(dnp no)
 		(uuid "a02dc2ef-2280-50bb-a5f1-59e5398508fc")
 		(property "Reference" "#PWR018"
-			(at 95.25 119.38 0)
+			(at 133.35 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12603,8 +14258,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 100.35 119.38 90)
+		(property "Value" "+5V"
+			(at 138.45 205.74 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12636,7 +14291,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 95.25 119.38 0)
+			(at 133.35 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12788,7 +14443,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 213.36 242.57 0)
+		(at 292.1 121.92 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12798,7 +14453,7 @@
 		(dnp no)
 		(uuid "a336a94a-75b6-5572-a644-7dd48169eb1d")
 		(property "Reference" "#PWR037"
-			(at 213.36 242.57 0)
+			(at 292.1 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12809,7 +14464,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 213.36 246.38 0)
+			(at 287 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12841,7 +14496,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 213.36 242.57 0)
+			(at 292.1 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12896,7 +14551,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 350.52 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -12928,7 +14583,7 @@
 				)
 			)
 		)
-		(property "Note" "U7 output (the 3V3 on J2)"
+		(property "Note" "U7 output (the 3V3 on J2 / Qwiic). 0603 6.3 V since REV 2 (the 25 V 0805 cost ~9 cnt): TI's TLV62569 table 4 checks 22 uF with 2.2 uH and anticipates -50% bias derating; 10-47 uF allowed"
 			(at 350.52 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -12939,7 +14594,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C45783"
+		(property "LCSC Part #" "C59461"
 			(at 350.52 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -12967,7 +14622,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 350.52 237.49 0)
+		(at 213.36 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12977,7 +14632,7 @@
 		(dnp no)
 		(uuid "aa61002b-30fa-560b-ad63-c21ca9d7add9")
 		(property "Reference" "#PWR042"
-			(at 350.52 237.49 0)
+			(at 213.36 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12988,7 +14643,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 350.52 241.3 0)
+			(at 213.36 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13020,7 +14675,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 350.52 237.49 0)
+			(at 213.36 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13043,7 +14698,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 95.25 139.7 90)
+		(at 127 179.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13053,7 +14708,7 @@
 		(dnp no)
 		(uuid "abf1e697-8ace-5354-aea2-75d001083727")
 		(property "Reference" "#PWR020"
-			(at 95.25 139.7 0)
+			(at 127 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13064,7 +14719,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 100.35 139.7 90)
+			(at 127 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13096,7 +14751,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 95.25 139.7 0)
+			(at 127 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13119,7 +14774,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 292.1 142.24 270)
+		(at 236.22 127 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13129,7 +14784,7 @@
 		(dnp no)
 		(uuid "ac214a68-34f1-5542-bb1d-4e857f6dbed5")
 		(property "Reference" "#PWR031"
-			(at 292.1 142.24 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13140,7 +14795,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 287 142.24 90)
+			(at 231.12 127 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13172,7 +14827,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 142.24 0)
+			(at 236.22 127 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13327,7 +14982,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 127 238.76 90)
+		(at 127 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13337,7 +14992,7 @@
 		(dnp no)
 		(uuid "b3e2e9d6-28cd-53f2-9e05-6d360f77eabe")
 		(property "Reference" "#PWR007"
-			(at 127 238.76 0)
+			(at 127 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13348,7 +15003,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 132.1 238.76 90)
+			(at 127 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13380,7 +15035,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 238.76 0)
+			(at 127 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13403,7 +15058,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 236.22 127 270)
+		(at 236.22 73.66 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13413,7 +15068,7 @@
 		(dnp no)
 		(uuid "b604fd05-3f40-51a3-acd6-9655ae089170")
 		(property "Reference" "#PWR028"
-			(at 236.22 127 0)
+			(at 236.22 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13424,7 +15079,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.12 127 90)
+			(at 231.12 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13456,7 +15111,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 127 0)
+			(at 236.22 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13478,8 +15133,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 350.52 224.79 0)
+		(lib_id "power:GND")
+		(at 157.48 242.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13489,7 +15144,7 @@
 		(dnp no)
 		(uuid "bae2134d-42c4-5149-9684-9a781a77a828")
 		(property "Reference" "#PWR041"
-			(at 350.52 224.79 0)
+			(at 157.48 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13499,8 +15154,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 350.52 220.98 0)
+		(property "Value" "GND"
+			(at 157.48 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13532,7 +15187,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 350.52 224.79 0)
+			(at 157.48 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13554,18 +15209,39 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 317.5 224.79 0)
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 50.8 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "be3ff871-2a50-5248-ad8f-03c3561cfb3d")
-		(property "Reference" "#PWR043"
-			(at 317.5 224.79 0)
+		(fields_autoplaced yes)
+		(uuid "bd5cc427-45ff-5c56-b432-c5974cf4be22")
+		(property "Reference" "JP3"
+			(at 50.8 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MEM"
+			(at 50.8 143.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "toh_pico2_dev2:SolderJumper-2_P1.3mm_Bridged_Pad0.9x0.9mm"
+			(at 50.8 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13575,8 +15251,77 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 317.5 220.98 0)
+		(property "Datasheet" ""
+			(at 50.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "solder jumper, bridged as delivered: U5's SDA on the phone's bus. Cut the bridge to take the TOH memory off the bus (e.g. to answer at 0x50 from the Pico). Put it back with a short wire, not a blob: U5's SCL / GND pins are 0.35 mm away"
+			(at 50.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2f0dac4e-fe4f-5af2-98fc-0798dacb14fa")
+		)
+		(pin "2"
+			(uuid "4084c7e8-0a90-5476-818c-1058f1c582b3")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 276.86 236.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "be3ff871-2a50-5248-ad8f-03c3561cfb3d")
+		(property "Reference" "#PWR043"
+			(at 276.86 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 276.86 240.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13608,7 +15353,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 317.5 224.79 0)
+			(at 276.86 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13734,7 +15479,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 236.22 73.66 270)
+		(at 95.25 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13744,7 +15489,7 @@
 		(dnp no)
 		(uuid "c15ab0a3-9611-59eb-b51a-ee4e00b454cf")
 		(property "Reference" "#PWR025"
-			(at 236.22 73.66 0)
+			(at 95.25 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13755,7 +15500,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 231.12 73.66 90)
+			(at 100.35 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13787,7 +15532,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 73.66 0)
+			(at 95.25 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13809,8 +15554,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 299.72 227.33 180)
+		(lib_id "power:GND")
+		(at 185.42 256.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13820,7 +15565,7 @@
 		(dnp no)
 		(uuid "c5538fef-2cd2-5ab0-a93a-97991e93defb")
 		(property "Reference" "#PWR039"
-			(at 299.72 227.33 0)
+			(at 185.42 256.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13830,8 +15575,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 299.72 231.14 0)
+		(property "Value" "GND"
+			(at 190.52 256.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13863,7 +15608,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 299.72 227.33 0)
+			(at 185.42 256.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13961,8 +15706,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:AO3400A")
-		(at 104.14 99.06 0)
+		(lib_id "power:GND")
+		(at 48.26 50.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13970,32 +15715,30 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c9d38aae-2541-587a-95cf-b01cb6b9f5ab")
-		(property "Reference" "Q1"
-			(at 102.87 104.14 0)
+		(uuid "c85d2784-e54b-5252-b0ab-7647b14b1e0f")
+		(property "Reference" "#PWR054"
+			(at 48.26 50.8 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "AO3400A"
-			(at 102.87 106.68 0)
+		(property "Value" "GND"
+			(at 48.26 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 104.14 99.06 0)
+		(property "Footprint" ""
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14006,7 +15749,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 99.06 0)
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14017,40 +15760,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 104.14 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "AO3400A"
-			(at 104.14 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "pulls INT low while its gate is high: R26 holds the gate high while GP19 is released, and GP19 pulled low asserts INT (GP19 is never driven high). Vth 0.65-1.45 V, so it clamps INT early while the phone's 5 V ramps up. INT's high level comes only from the phone's 5 V (through U6), so nothing drives the INT pin of an unpowered phone"
-			(at 104.14 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C20917"
-			(at 104.14 99.06 0)
-			(hide yes)
+			(at 48.26 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14060,18 +15770,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "df564dd2-b55a-5c60-ba6d-867451e4f016")
-		)
-		(pin "2"
-			(uuid "a3436377-8142-511d-a552-d01c35aa06d1")
-		)
-		(pin "3"
-			(uuid "d4c94d17-47c8-5cfe-bbc5-6e6e5c50e493")
+			(uuid "9147da9c-41ba-59b0-88d8-d29c385cb67a")
 		)
 		(instances
 			(project "toh_pico2_dev2"
 				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
-					(reference "Q1")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -14456,8 +16160,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 133.35 205.74 270)
+		(lib_id "power:GND")
+		(at 139.7 247.65 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14467,7 +16171,7 @@
 		(dnp no)
 		(uuid "d25b068a-e75e-52a2-9634-a63aa63f14f9")
 		(property "Reference" "#PWR015"
-			(at 133.35 205.74 0)
+			(at 139.7 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14477,8 +16181,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 138.45 205.74 90)
+		(property "Value" "GND"
+			(at 139.7 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14510,7 +16214,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 133.35 205.74 0)
+			(at 139.7 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14526,6 +16230,82 @@
 			(project "toh_pico2_dev2"
 				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
 					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 73.66 50.8 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d350373e-fee1-53ad-975e-be4e018ecd58")
+		(property "Reference" "#PWR055"
+			(at 73.66 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 73.66 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 73.66 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "86b3062c-480c-5254-8fe3-db6912f78e12")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -14687,7 +16467,7 @@
 				)
 			)
 		)
-		(property "Note" "INT pull-up from U6's 3.3 V (3V3_MEM, on the phone's 5 V only): with R22 1.65 V (1.60-1.70 V with U6's 2% and 1% parts; spec max 1.8 V)"
+		(property "Note" "INT series resistor from U8's output: with R22 INT is 1.65 V while U8 drives (1.60-1.70 V with U6's 2% and 1% parts; spec max 1.8 V)"
 			(at 88.9 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -14725,8 +16505,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 332.74 237.49 0)
+		(lib_id "power:+3V3")
+		(at 299.72 227.33 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14736,7 +16516,7 @@
 		(dnp no)
 		(uuid "e25af022-386b-5072-ac49-0e83c690c6dd")
 		(property "Reference" "#PWR044"
-			(at 332.74 237.49 0)
+			(at 299.72 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14746,8 +16526,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 332.74 241.3 0)
+		(property "Value" "+3V3"
+			(at 299.72 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14779,7 +16559,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 332.74 237.49 0)
+			(at 299.72 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14801,8 +16581,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 53.34 236.22 90)
+		(lib_id "Device:C")
+		(at 127 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14810,9 +16590,32 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e3dbb73e-e1a7-5cd7-9abb-5b2f458865f6")
-		(property "Reference" "#PWR009"
-			(at 53.34 236.22 0)
+		(fields_autoplaced yes)
+		(uuid "e2a9d4a0-a20f-5cdd-902c-51b58f8aff05")
+		(property "Reference" "C9"
+			(at 129.54 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 129.54 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 127 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14822,8 +16625,88 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 48.24 236.22 90)
+		(property "Datasheet" ""
+			(at 127 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 127 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "U8 supply"
+			(at 127 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C14663"
+			(at 127 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cc4f64fd-b6b4-5d81-8b99-ce3175e7d33d")
+		)
+		(pin "2"
+			(uuid "1736dbd3-ac83-5b75-adbf-8cac096a90fb")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 114.3 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e3dbb73e-e1a7-5cd7-9abb-5b2f458865f6")
+		(property "Reference" "#PWR009"
+			(at 114.3 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 114.3 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14855,7 +16738,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 53.34 236.22 0)
+			(at 114.3 246.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14981,7 +16864,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 33.02 104.14 270)
+		(at 256.54 234.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14991,7 +16874,7 @@
 		(dnp no)
 		(uuid "e7311eb8-c12f-5fec-b5da-840212b85393")
 		(property "Reference" "#PWR045"
-			(at 33.02 104.14 0)
+			(at 256.54 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15002,7 +16885,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 27.92 104.14 90)
+			(at 256.54 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15034,7 +16917,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 33.02 104.14 0)
+			(at 256.54 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15182,8 +17065,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 243.84 109.22 0)
+		(lib_id "power:+5V")
+		(at 82.55 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15193,7 +17076,7 @@
 		(dnp no)
 		(uuid "e902b21a-d8a8-5a3d-bc26-cc3fca989787")
 		(property "Reference" "#PWR024"
-			(at 243.84 109.22 0)
+			(at 82.55 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15203,8 +17086,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 243.84 113.03 0)
+		(property "Value" "+5V"
+			(at 77.45 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15236,7 +17119,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 109.22 0)
+			(at 82.55 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15451,6 +17334,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 312.42 205.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ee42bcaf-c70b-5813-9e30-229908655292")
+		(property "Reference" "TP4"
+			(at 314.32 201.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.32 203.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "toh_pico2_dev2:WirePad_SMD_2.2x1.8"
+			(at 312.42 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "64617213-21c9-579b-b8db-b39b534e85b5")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "toh_pico2_dev2:TOH_Pogo_JP2601")
 		(at 45.72 71.12 0)
 		(unit 1)
@@ -15545,8 +17506,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 292.1 154.94 270)
+		(lib_id "power:+3V3")
+		(at 236.22 129.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15556,7 +17517,7 @@
 		(dnp no)
 		(uuid "efd5e6ef-848c-559f-9f93-3e8f30da6e86")
 		(property "Reference" "#PWR032"
-			(at 292.1 154.94 0)
+			(at 236.22 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15566,8 +17527,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 287 154.94 90)
+		(property "Value" "+3V3"
+			(at 230.52 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15599,7 +17560,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 154.94 0)
+			(at 236.22 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15621,8 +17582,98 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 205.74 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f678a0df-b069-5213-a924-745e96fa58a5")
+		(property "Reference" "JP5"
+			(at 205.74 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "QW-SDA"
+			(at 205.74 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "toh_pico2_dev2:SolderJumper-2_P1.3mm_Bridged_Pad0.9x0.9mm"
+			(at 205.74 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 101.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "solder jumper, bridged as delivered: the Qwiic connector's SDA on the phone's bus. Cut it (and JP4) to use Qwiic from the Pico (TP1)"
+			(at 205.74 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f0bc2ca2-0b35-574d-ab49-236a5674f9b6")
+		)
+		(pin "2"
+			(uuid "c1a09c06-468d-5f85-9751-40fe7b251577")
+		)
+		(instances
+			(project "toh_pico2_dev2"
+				(path "/d58fb5ec-5059-5046-a5c0-a6f7d6454989"
+					(reference "JP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
-		(at 292.1 121.92 270)
+		(at 292.1 142.24 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15632,7 +17683,7 @@
 		(dnp no)
 		(uuid "f8221ce5-a48c-510a-bb82-c7347ae56a2b")
 		(property "Reference" "#PWR034"
-			(at 292.1 121.92 0)
+			(at 292.1 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15643,7 +17694,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 287 121.92 90)
+			(at 287 142.24 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15675,7 +17726,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 121.92 0)
+			(at 292.1 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15697,8 +17748,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 82.55 149.86 90)
+		(lib_id "power:GND")
+		(at 95.25 119.38 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15708,7 +17759,7 @@
 		(dnp no)
 		(uuid "fee5e26e-0bf3-5454-b8e8-7676294bbab9")
 		(property "Reference" "#PWR021"
-			(at 82.55 149.86 0)
+			(at 95.25 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15718,8 +17769,8 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 77.45 149.86 90)
+		(property "Value" "GND"
+			(at 100.35 119.38 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15751,7 +17802,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82.55 149.86 0)
+			(at 95.25 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

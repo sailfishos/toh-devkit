@@ -396,8 +396,8 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
         "READ: INT not enabled after reset",
     )?;
     check(
-        !toh.bus_mut().int_driven_high(),
-        "GP19 never driven high (through R26 it would back-feed U6 / U5 and the phone's 5 V pin)",
+        !toh.bus_mut().int_pin_asserting() && !toh.bus_mut().int_pin_unsafe(),
+        "GP19 not asserting INT after reset (REV 1: never driven high, it would back-feed U6 / U5)",
     )?;
     toh.bus_mut().take_int_pulses();
     toh.bus_mut().set_button(true);
@@ -448,8 +448,8 @@ fn demo(toh: &mut Toh<toh_virtual::VirtualToh>) -> Result<()> {
         "no phone 5 V: event kept, INT stays low",
     )?;
     check(
-        !toh.bus_mut().int_driven_high(),
-        "no phone 5 V: GP19 not driven high",
+        !toh.bus_mut().int_pin_asserting() && !toh.bus_mut().int_pin_unsafe(),
+        "no phone 5 V: GP19 not asserting INT",
     )?;
     toh.bus_mut().set_phone_5v(true);
     toh.bus_mut().run_ms(50)?;
