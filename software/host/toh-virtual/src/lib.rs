@@ -5,7 +5,8 @@
 //!
 //! The emulator plays the phone's side of the connection: I2C0 as the
 //! controller at 0x58 (the firmware's target), the phone's 5 V on GP28 (through
-//! the board's divider), INT read from GP19. It also plays the board: its TOH
+//! the board's divider), INT read from GP19 (the board's REV 2 wiring by default, REV 1's with
+//! `TOH_BOARD_REV=1` in the environment, matching the firmware build). It also plays the board: its TOH
 //! memory (U5, a 24C16 EEPROM at 0x50-0x57, powered by the phone's 5 V; blank
 //! when the virtual cover starts, like a new board's, until the phone's side
 //! writes the descriptor as `toh_writer` does), the button (SW1) on GP16 and
@@ -166,6 +167,20 @@ pub struct VirtualToh {
     button_down: bool,
     memory: Arc<Mutex<Eeprom>>,
     tmp102: Arc<Mutex<Tmp102>>,
+    /// INT at the last sample, and its rising edges since `take_int_pulses`.
+    int_was: bool,
+    int_pulses: u32,
+    /// The board revision whose INT wiring to play: 2 (U8, GP19 high asserts) or 1 (Q1, GP19 low asserts).
+    board_rev: u8,
+}
+
+/// The board revision to play: `TOH_BOARD_REV=1` for REV 1 boards, REV 2 otherwise (as the firmware's
+/// `BOARD_REV`).
+fn board_rev_from_env() -> u8 {
+    match std::env::var("TOH_BOARD_REV").as_deref() {
+        Ok("1") => 1,
+        _ => 2,
+    }
 }
 
 impl VirtualToh {
@@ -197,6 +212,9 @@ impl VirtualToh {
             button_down: false,
             memory,
             tmp102,
+            int_was: false,
+            int_pulses: 0,
+            board_rev: board_rev_from_env(),
         };
         toh.apply_inputs();
         // Boot, and the phone's settling time after it switches the 5 V on.
@@ -257,12 +275,26 @@ impl VirtualToh {
         self.apply_inputs();
     }
 
-    /// The phone's INT line as the board makes it: GP19 is Q1's gate, which
-    /// R26 holds high from U6's 3.3 V (on the phone's 5 V), so Q1 pulls INT low unless the
-    /// firmware drives GP19 low; then R21 / R22 raise INT from U6's 3.3 V.
-    /// INT is asserted only while GP19 is driven low and the phone supplies 5 V.
+    /// The phone's INT line as the board makes it, only ever while the phone supplies 5 V
+    /// (the driver runs on U6's 3.3 V):
+    /// - REV 2: GP19 is U8's input and enable, which R26 holds low; U8 drives INT through
+    ///   R21 / R22 while the firmware drives GP19 high.
+    /// - REV 1: GP19 is Q1's gate, which R26 holds high, so Q1 pulls INT low unless the
+    ///   firmware drives GP19 low; then R21 / R22 raise INT.
     pub fn int(&self) -> bool {
-        self.phone_5v && self.gp19_driven().is_some_and(|high| !high)
+        self.phone_5v && self.int_pin_asserting()
+    }
+
+    /// The board revision whose INT wiring this plays (1 or 2).
+    pub fn board_rev(&self) -> u8 {
+        self.board_rev
+    }
+
+    /// Whether the firmware holds GP19 in the state that asserts INT (REV 2: driven high;
+    /// REV 1: driven low), whatever the phone's 5 V.
+    pub fn int_pin_asserting(&self) -> bool {
+        let want = self.board_rev != 1;
+        self.gp19_driven() == Some(want)
     }
 
     /// GP19's output (`Some(level)` while the firmware drives it, `None` while
@@ -273,10 +305,11 @@ impl VirtualToh {
             .then(|| sio.gpio_bit_out_get(pins::INT))
     }
 
-    /// Whether the firmware drives GP19 high, which would back-feed U6 / U5 and
-    /// the phone's 5 V pin through R26 while the phone's 5 V is off.
-    pub fn int_driven_high(&self) -> bool {
-        self.gp19_driven() == Some(true)
+    /// Whether the firmware drives GP19 in a way the board must never see:
+    /// - REV 1: high at all, which would back-feed U6 / U5 and the phone's 5 V pin through R26;
+    /// - REV 2: high while the phone's 5 V is off (U8 unpowered: INT must stay low).
+    pub fn int_pin_unsafe(&self) -> bool {
+        self.gp19_driven() == Some(true) && (self.board_rev == 1 || !self.phone_5v)
     }
 
     /// The board's LED D2 (GP18).
@@ -284,12 +317,35 @@ impl VirtualToh {
         self.emulator.gpio_read(pins::LED)
     }
 
+    /// How many times INT has gone high since the last call: the phone's INT is
+    /// edge-triggered, and the cover pulses it once per event.
+    pub fn take_int_pulses(&mut self) -> u32 {
+        std::mem::take(&mut self.int_pulses)
+    }
+
+    /// Run the emulator, watching INT for rising edges (sampled every
+    /// `SLICE * 16` cycles at most, about 0.44 ms: shorter than a pulse).
+    fn step(&mut self, cycles: u64) -> io::Result<()> {
+        let mut left = cycles;
+        while left > 0 {
+            let s = left.min(SLICE * 16);
+            self.emulator.run(s).map_err(emulator_error)?;
+            left -= s;
+            let now = self.int();
+            if now && !self.int_was {
+                self.int_pulses += 1;
+            }
+            self.int_was = now;
+        }
+        Ok(())
+    }
+
     /// Let the cover run for `ms` milliseconds of its own time.
     pub fn run_ms(&mut self, ms: u64) -> io::Result<()> {
         let mut left = ms * CYCLES_PER_MS;
         while left > 0 {
             let step = left.min(SLICE * 16);
-            self.emulator.run(step).map_err(emulator_error)?;
+            self.step(step)?;
             left -= step;
         }
         Ok(())
@@ -335,11 +391,11 @@ impl VirtualToh {
                 .i2c_target_write_byte(I2C_INSTANCE, byte)
                 .map_err(bus_error)?;
             if index % 8 == 7 {
-                self.emulator.run(SLICE).map_err(emulator_error)?;
+                self.step(SLICE)?;
             }
         }
         self.stop()?;
-        self.emulator.run(SLICE * 4).map_err(emulator_error)?;
+        self.step(SLICE * 4)?;
         Ok(())
     }
 
@@ -351,7 +407,7 @@ impl VirtualToh {
             bytes.push(self.read_byte()?);
         }
         self.stop()?;
-        self.emulator.run(SLICE * 4).map_err(emulator_error)?;
+        self.step(SLICE * 4)?;
         Ok(bytes)
     }
 
@@ -360,7 +416,7 @@ impl VirtualToh {
             match self.emulator.bus.i2c_target_read_byte(I2C_INSTANCE) {
                 Ok(byte) => return Ok(byte),
                 Err(TargetBusError::WouldBlock) => {
-                    self.emulator.run(SLICE).map_err(emulator_error)?;
+                    self.step(SLICE)?;
                 }
                 Err(error) => return Err(bus_error(error)),
             }

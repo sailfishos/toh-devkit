@@ -165,7 +165,7 @@ You can keep `toh-templated-virtual` installed while you develop. It talks to th
 ### Fit the board
 
 1. Lay the board on the phone's back, with the pogo tongue over the phone's pogo pins.
-2. Put the kit's two M1.4 × 3 mm screws through MH1 (the board's south-west corner) and MH2 (the lobe next to the tongue), into the phone's two bottom screw inserts. Use 3 mm screws at most: the board is 1.0 mm thick and the phone's inserts are 2 mm deep.
+2. Put the kit's two M1.4 × 3 mm screws through MH1 (the board's south-west corner) and MH2 (the lobe next to the tongue), into the phone's two bottom screw inserts. Use screws no longer than 3.6 mm: the board is 1.6 mm thick and the phone's inserts are 2 mm deep.
 3. Tighten the screws gently. They are what presses the tongue onto the pogo pins.
 
 ### First attach

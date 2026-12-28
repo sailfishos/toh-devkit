@@ -4,10 +4,10 @@ This page lists what's checked as the first devkit boards for The Other Half (TO
 
 ## Bring-up checks
 
-1. **The template on the board.** The firmware, service and app run with the virtual cover, on a computer and on the Jolla Phone (2026). On 26 November 2026 they also ran on an earlier test board with a Pico 2, on the phone: Symbiosis identified the cover after a phone restart, the service answered, and the app switched the LED, read back from the firmware. That board has no U5, no Q1 and no 5 V sense (its Pico answers for the TOH memory itself), so on the devkit board those parts are the first thing brought up.
+1. **The template on the board.** The firmware, service and app run with the virtual cover, on a computer and on the Jolla Phone (2026). On 26 November 2026 they also ran on an earlier test board with a Pico 2, on the phone: Symbiosis identified the cover after a phone restart, the service answered, and the app switched the LED, read back from the firmware. That board has no U5, no INT driver and no 5 V sense (its Pico answers for the TOH memory itself), so on the devkit board those parts are the first thing brought up.
 2. **Fixing without a cover.** The board is held by two M1.4 screws in the phone's bottom inserts (MH1, MH2). To check:
    - that the pogo pads on the tongue's west side make reliable contact (MH2 is at its east end)
-   - that 3 mm screws (1.0 mm board, 2 mm inserts) clamp it firmly
+   - that 3 mm screws (1.6 mm board, 2 mm inserts) clamp it firmly
    - that plugging wires into the north sockets doesn't lift the tongue off the pins. The board's top edge isn't held.
 3. **Writing the TOH memory with `toh_writer`.** Symbiosis's tool writes U5 from the phone ([BY_HAND.md](BY_HAND.md), "First attach"). To check on the board:
    - that `toh_writer` finds and writes U5 (16-byte pages at 0x50)
@@ -17,14 +17,14 @@ This page lists what's checked as the first devkit boards for The Other Half (TO
    - whether the phone needs the descriptor's `PI` flag before it takes power from a cover
    - the current it actually draws, against JP2601's limit of 1 A
    - whether a charging-only cover (no service) needs a TOH config on the phone.
-5. **INT at power-up.** INT should stay low while the board powers up. But the Raspberry Pi Pico 2 starts from the same 5 V at the same moment. Until its 3.3 V is up, an unpowered GP19 may hold Q1's gate low, which would raise INT for about a millisecond. To check with a scope on INT during attach, three times: with no Pico, with an unflashed one, and with the template.
+5. **INT at power-up.** INT should stay low while the board powers up. On REV 1 it rose briefly at every power-up, until the Pico's 3.3 V came up; REV 2 drives INT through U8, whose enable R26 holds low. To check on REV 2 with a scope on INT during attach, three times: with no Pico, with an unflashed one, and with the template.
 6. **The 3.3 V regulator (U7):** ripple and the response to a load step.
 7. **D1 at 2 A:** its temperature, if the phone ever allows 2 A.
 8. **The Pico's footprint.** To check:
    - that its alignment holes line up with a real Pico 2's mounting holes
    - that the tented vias under the module sit under its solder mask, not under the castellations.
 9. **USB with the board on the phone.** The Pico's USB receptacle overhangs the board's right edge. To check that it clears the phone's frame.
-10. **JLC's placement** (only if you order boards yourself). Check the rotations of U7, D1–D6, J1, J3 and, in the with-Pico variant, the Pico against JLC's placement preview ([ORDERING.md](ORDERING.md), "5. Placement preview").
+10. **JLC's placement** (only if you order boards yourself). Check the rotations of U7, U8, D1–D6, J1, J3 and, in the with-Pico variant, the Pico against JLC's placement preview ([ORDERING.md](ORDERING.md), "5. Placement preview").
 11. **While the phone sleeps.** To check:
     - whether the phone keeps the cover's 5 V on
     - what an idle Pico draws from the phone's battery

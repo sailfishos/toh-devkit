@@ -5,7 +5,7 @@ no-connect flag. Symbols are embedded from the stock KiCad libraries plus the
 project-local library written by gen_lib.py.
 """
 import os, re, sys, uuid
-from design import PARTS, CONN, POWER_NETS, PROJECT, LIB, LCSC
+from design import PARTS, CONN, POWER_NETS, PROJECT, LIB, LCSC, DNP
 
 OUT = sys.argv[1]
 SYMDIR = os.path.join(os.environ.get("KICAD_SHARE") or os.path.join(os.environ.get("KICAD_APP", "/Applications/KiCad/KiCad.app"), "Contents/SharedSupport"), "symbols")
@@ -89,7 +89,7 @@ def g(v):  # snap to 1.27 grid
 
 PLACE = {
     # phone interface (left)
-    "J10": (45.72, 71.12), "R20": (63.5, 101.6), "R22": (76.2, 101.6), "R21": (88.9, 71.12), "Q1": (104.14, 99.06), "R26": (119.38, 83.82),
+    "J10": (45.72, 71.12), "R20": (63.5, 101.6), "R30": (50.8, 127.0), "R22": (76.2, 101.6), "R21": (88.9, 71.12), "U8": (106.68, 96.52), "C9": (127.0, 68.58), "R26": (119.38, 116.84),
     # Raspberry Pi Pico 2 (castellated, hand-soldered) and its VSYS diode
     "U1": (165.1, 127.0), "D1": (127.0, 205.74),
     # pogo-line ESD, one TVS per line (D3 INT, D4 SDA, D5 SCL, D6 +5V)
@@ -97,8 +97,8 @@ PLACE = {
     "R23": (114.3, 172.72), "R24": (127.0, 172.72),
     "U6": (63.5, 236.22), "C5": (45.72, 241.3), "U5": (114.3, 236.22), "C6": (139.7, 241.3),
     "J1": (243.84, 99.06), "J3": (243.84, 129.54), "J5": (299.72, 114.3), "J6": (299.72, 147.32), "J2": (243.84, 157.48), "J4": (40.64, 104.14), "J7": (243.84, 76.2),
-    "JP1": (205.74, 63.5), "JP2": (205.74, 76.2),
-    "SW1": (177.8, 236.22), "SW2": (177.8, 256.54), "R25": (198.12, 236.22), "D2": (213.36, 236.22),
+    "JP1": (205.74, 63.5), "JP2": (205.74, 76.2), "JP4": (205.74, 88.9), "JP5": (205.74, 101.6), "JP3": (50.8, 147.32),
+    "SW1": (177.8, 236.22), "SW2": (177.8, 256.54), "C11": (157.48, 236.22), "C10": (147.32, 247.65), "R25": (198.12, 236.22), "D2": (213.36, 236.22),
     # the 3.3 V buck for J2 (U7, from VSYS)
     "C7": (256.54, 228.6), "U7": (276.86, 226.06), "L1": (299.72, 220.98), "R28": (317.5, 231.14), "R29": (332.74, 231.14), "C8": (350.52, 231.14),
 }
@@ -224,7 +224,7 @@ def place(ref):
             bottom = -min(py for plist in pins.values() for (_, py, _) in plist)
             rpos = (X + left + 1.27, Y + bottom); vpos = (X + left + 1.27, Y + bottom + 2.54); just = "(justify left)"
     in_bom = "no" if ref.startswith(("TP", "H", "J10", "J4", "JP")) else "yes"
-    items.append(f'''  (symbol (lib_id "{lib_id}") (at {X:.2f} {Y:.2f} {rot}) (unit 1) (exclude_from_sim no) (in_bom {in_bom}) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "{u}")
+    items.append(f'''  (symbol (lib_id "{lib_id}") (at {X:.2f} {Y:.2f} {rot}) (unit 1) (exclude_from_sim no) (in_bom {in_bom}) (on_board yes) (dnp {"yes" if ref in DNP else "no"}) (fields_autoplaced yes) (uuid "{u}")
     (property "Reference" "{ref}" (at {rpos[0]:.2f} {rpos[1]:.2f} {fang}) (effects (font (size 1.27 1.27)) {just}))
     (property "Value" "{value}" (at {vpos[0]:.2f} {vpos[1]:.2f} {fang}) (effects (font (size 1.27 1.27)) {just}))
     (property "Footprint" "{fp}" (at {X:.2f} {Y:.2f} 0) (effects (font (size 1.27 1.27)) hide))
@@ -316,11 +316,11 @@ notes = [
     (25.4, 264.16, "Phone interface (JP2601 spec): pogo 7 = 5 V out (1 A software limit, 2 A hardware: the board carries 2 A) powers everything; pogo 1 (charging input, power into the phone) to J4 for experiments.\n"
                    "I2C is 3.3 V, the phone is the controller: NO pull-ups on the TOH.\n"
                    "TOH memory: U5, a 24C16 EEPROM at 0x50-0x57 (8-bit addressed, 256-byte blocks) -> ID resistor 10 k 1 %; the Pico's own target is at 0x58.\n"
-                   "INT: R21 2.7k from U6's 3.3 V (on the phone's 5 V only) / R22 2.7k (1.65 V, spec max 1.8 V); Q1 pulls it low while its gate is high, so an unpowered phone's INT is never driven.\nR26 10k holds the gate at U6's 3.3 V (from the phone's 5 V): INT low (the spec's default) until GP19 drives low to assert it, also before the Pico runs or without one.\n"
+                   "INT (REV 2): R22 2.7k to GND holds it low (the spec's default, and how the phone sees the TOH attach). U8 (74LVC1G126, on U6's 3.3 V, the phone's 5 V only) drives it to 1.65 V through R21 2.7k\nonly while GP19 is high (U8's enable and input); R26 4.7k holds the enable low: off unpowered, at power-up, and with the Pico absent, unflashed or unpowered.\n"
                    "D3-D6 (ESD5Z5.0, one TVS per line, cathode on the line) clamp the exposed pogo lines INT/SDA/SCL/+5V, right above the pogo pads.\n"
-                   "All parts are on the top side; the TVS diodes and R20 sit on the pogo tongue, right above the pogo pads."),
+                   "All parts are on the top side; the TVS diodes and R20 sit on the pogo tongue, right above the pogo pads (R30: an 0805 spare in parallel with R20, not fitted)."),
     (228.6, 22.86, "Phone I2C on I2C0: GP20 = SDA, GP21 = SCL (0x50: TOH memory U5);\n"
-                   "pull-ups on the phone only. INT on GP19 (low = assert, through Q1), phone 5 V sense on GP28.\n"
+                   "pull-ups on the phone only. INT on GP19 (high = assert, through U8), phone 5 V sense on GP28.\n"
                    "Headers carry GP0-GP15; GP17, GP22, GP26, GP27 are free pads."),
     (228.6, 175.26, "SWD on J1: Raspberry Pi's 3-pin JST debug connector (as on the Pico H).\n"
                     "BOOTSEL and USB are on the Pico; SW2 resets it (RUN).\n"
@@ -342,7 +342,7 @@ sch = f'''(kicad_sch (version 20231120) (generator "eeschema") (generator_versio
   (title_block
     (title "The Other Half devkit (Pico 2)")
     (date "2026-11-15")
-    (rev "PICO-DEV2-1")
+    (rev "PICO-DEV2-2")
     (company "Jolla")
     (comment 1 "host = Raspberry Pi Pico 2 module (castellated)")
   )

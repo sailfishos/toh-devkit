@@ -1,7 +1,15 @@
 """Generate the project-local symbol library (the pogo pads and the Pico 2) and the footprints the
 board uses that KiCad's stock libraries don't have."""
 import sys, os
-from design import LIB
+from design import LIB, SOCKETS_1X10, SOCKET_1X10, SOCKETS_1X3, SOCKET_1X3
+import re as _rs
+
+
+def _socket_h(txt, h):
+    """Scale KiCad's 8.5 mm SMD socket model to a body h mm tall (the feet stay on the board)."""
+    out, n = _rs.subn(r"\(scale\s*\(xyz 1 1 1\)\s*\)", f"(scale (xyz 1 1 {h / 8.5:.4f}))", txt)
+    assert n == 1, n
+    return out
 
 OUT = sys.argv[1]
 os.makedirs(f"{OUT}/{LIB}.pretty", exist_ok=True)
@@ -168,14 +176,29 @@ fpair = f"""(footprint "PadPair_P3.3mm_SMD_2.2x1.8" (version 20240108) (generato
 """
 with open(f"{OUT}/{LIB}.pretty/PadPair_P3.3mm_SMD_2.2x1.8.kicad_mod", "w") as f:
     f.write(fpair)
+# --- one such pad (TP3 / TP4: the Qwiic port's 3V3 / GND), so they look like J4's
+fone = f"""(footprint "WirePad_SMD_2.2x1.8" (version 20240108) (generator "jolla_gen")
+  (layer "F.Cu")
+  (descr "one SMD pad 2.2 x 1.8 mm for a soldered wire, as PadPair_P3.3mm_SMD_2.2x1.8's")
+  (tags "pad wire SMD test")
+  (property "Reference" "TP**" (at 0 -2) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "WirePad" (at 0 2) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (attr smd exclude_from_pos_files exclude_from_bom)
+{rect(-1.35, -1.15, 1.35, 1.15, "F.CrtYd", 0.05)}  (pad "1" smd roundrect (at 0 0) (size 2.2 1.8) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.25))
+)
+"""
+with open(f"{OUT}/{LIB}.pretty/WirePad_SMD_2.2x1.8.kicad_mod", "w") as f:
+    f.write(fone)
 
 # --- Raspberry Pi Pico 2, castellated, laid out for clumsy hand soldering ---------------
 # From KiCad's stock RaspberryPi_Pico_SMD_HandSolder (Raspberry Pi's land pattern; it says it
 # supports the Pico 2), keeping its keep-outs under the module's own test points, its USB cable
-# keep-out and the four holes for the USB receptacle's pegs. Changed for hand soldering:
+# keep-out. Changed for hand soldering:
 # - every castellation pad runs from the stock pad's inner end (x 8.09) to 2.0 mm past the module's
-#   edge (x 12.5; stock: 0.8 mm past), a big target for the iron; pins 1-20 (the TOH's north row)
-#   to 3.5 mm past it (x 14.0), so a pin header fits beyond the castellation joint; pin 1 is square;
+#   edge (x 12.5; stock: 0.8 mm past), a big target for the iron, the same on both rows so the module's
+#   place is plain (pins 1-20 once reached 3.5 mm past, for a pin header on them; the headers have their
+#   own row since, and the long pads were longer than needed); all rounded alike, pin 1 (GP0)
+#   too (the square one looked out of place): the board's "GP0" label marks pin 1;
 # - solder paste as Raspberry Pi's stencil (the stock apertures), so JLC can reflow the module on
 #   (the with-pico kit variant) or, on a hand-soldered board, the pads come pre-tinned;
 # - four 2.2 mm alignment holes (NPTH) under the module's own 2.1 mm mounting holes (+-5.7, +-23.5):
@@ -205,15 +228,15 @@ def _drop_blocks(txt, head, keep):
     return "".join(out) + txt[i:]
 
 
-# keep the receptacle-peg holes and Raspberry Pi's solder-paste apertures (paste-only pads: one per
-# castellation and debug pad, over the module's edge, not on our long pad extensions); drop the rest
-_txt = _drop_blocks(_txt, "pad", lambda b: "np_thru_hole" in b or _re.search(r'\(layers "F\.Paste"\)', b) is not None)
-assert _txt.count("np_thru_hole") == 4 and _txt.count('(layers "F.Paste")') == 43, _txt.count('(layers "F.Paste")')
+# keep Raspberry Pi's solder-paste apertures (paste-only pads: one per castellation and debug pad, over the
+# module's edge, not on our long pad extensions); drop the rest, the four holes for the USB receptacle's pegs
+# too (nothing sticks out of the Pico 2's underside there; checked on a real one, 2026-12-08)
+_txt = _drop_blocks(_txt, "pad", lambda b: _re.search(r'\(layers "F\.Paste"\)', b) is not None)
+assert _txt.count("np_thru_hole") == 0 and _txt.count('(layers "F.Paste")') == 43, _txt.count('(layers "F.Paste")')
 _txt = _drop_blocks(_txt, r"(fp_line|fp_poly|fp_circle|fp_arc|fp_rect)", lambda b: '(layer "F.SilkS")' not in b and '(layer "F.CrtYd")' not in b)
 _txt = _txt.replace('(footprint "RaspberryPi_Pico_SMD_HandSolder"', '(footprint "RaspberryPi_Pico2_SMD_Castellated"', 1)
 PICO_PAD = (8.09, 12.5)                 # pad inner / outer end, |x| (mm), pins 21-40
-PICO_PAD_L = (8.09, 14.0)               # pins 1-20 (the north row on the TOH): 3.5 mm past the module's
-                                        # edge, room for a pin header beyond the castellation joint
+PICO_PAD_L = PICO_PAD                   # pins 1-20 (the north row on the TOH): the same
 _cx, _len = sum(PICO_PAD) / 2, PICO_PAD[1] - PICO_PAD[0]
 _cxl, _lenl = sum(PICO_PAD_L) / 2, PICO_PAD_L[1] - PICO_PAD_L[0]
 _new = []
@@ -221,9 +244,7 @@ for n in range(1, 41):
     x = -_cxl if n <= 20 else _cx
     ln = _lenl if n <= 20 else _len
     y = -24.13 + 2.54 * (n - 1) if n <= 20 else 24.13 - 2.54 * (n - 21)
-    shape = "rect" if n == 1 else "roundrect (roundrect_rratio 0.25)"
-    _new.append(f'\t(pad "{n}" smd {shape.split()[0]} (at {x:.3f} {y:.2f}) (size {ln:.2f} 1.6) (layers "F.Cu" "F.Mask")'
-                + (" (roundrect_rratio 0.25)" if n != 1 else "") + ")")
+    _new.append(f'\t(pad "{n}" smd roundrect (at {x:.3f} {y:.2f}) (size {ln:.2f} 1.6) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.25))')
 PICO_D = (22.3, 27.5)                   # SWD pads' inner / outer ends, y (stock: 22.3 .. 25.5; module end 25.5)
 for n, x in (("D1", -2.54), ("D2", 0.0), ("D3", 2.54)):
     _new.append(f'\t(pad "{n}" smd roundrect (at {x} {sum(PICO_D) / 2:.2f}) (size 1.6 {PICO_D[1] - PICO_D[0]:.2f}) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.25))')
@@ -246,8 +267,10 @@ with open(f"{OUT}/{LIB}.pretty/RaspberryPi_Pico2_SMD_Castellated.kicad_mod", "w"
     f.write(_txt)
 
 # J5 / J6 (north of the Pico's pin labels): KiCad's stock 1x10 SMD socket, its courtyard
-# trimmed to just short of the body's ends so the two butted sockets don't overlap
-_sb = open(f"{os.path.dirname(os.path.dirname(_stock))}/Connector_PinSocket_2.54mm.pretty/PinSocket_1x10_P2.54mm_Vertical_SMD_Pin1Right.kicad_mod").read()
+# trimmed to just short of the body's ends so the two butted sockets don't overlap. Its feet as the chosen part's
+# (design.SOCKET_1X10: _Pin1Right for YQ, _Pin1Left for ZQ)
+_s10 = f"PinSocket_1x10_P2.54mm_Vertical_SMD_{SOCKETS_1X10[SOCKET_1X10][1]}"
+_sb = open(f"{os.path.dirname(os.path.dirname(_stock))}/Connector_PinSocket_2.54mm.pretty/{_s10}.kicad_mod").read()
 _sb = _drop_blocks(_sb, r"(fp_line|fp_poly|fp_circle|fp_arc|fp_rect)", lambda b: '(layer "F.CrtYd")' not in b)
 # and no silkscreen at the body's ends (the butted ends would overlap; J5's end is near the board's edge)
 def _no_end_silk(b):
@@ -256,7 +279,9 @@ def _no_end_silk(b):
     ys = [float(v) for v in _re.findall(r"\((?:start|end) [-\d.]+ ([-\d.]+)\)", b)]
     return not ys or max(abs(y) for y in ys) < 12.0
 _sb = _drop_blocks(_sb, r"fp_line", _no_end_silk)
-_sb = _sb.replace('(footprint "PinSocket_1x10_P2.54mm_Vertical_SMD_Pin1Right"', '(footprint "PinSocket_1x10_P2.54mm_Vertical_SMD_Butted"', 1)
+assert f'(footprint "{_s10}"' in _sb
+_sb = _sb.replace(f'(footprint "{_s10}"', '(footprint "PinSocket_1x10_P2.54mm_Vertical_SMD_Butted"', 1)
+_sb = _socket_h(_sb, SOCKETS_1X10[SOCKET_1X10][3])
 _i = _sb.rindex(")")
 _sb = _sb[:_i] + '\t(fp_rect (start -3.1 -12.68) (end 3.1 12.68) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n' + _sb[_i:]
 with open(f"{OUT}/{LIB}.pretty/PinSocket_1x10_P2.54mm_Vertical_SMD_Butted.kicad_mod", "w") as f:
@@ -270,32 +295,65 @@ for _lib, _name in (("Diode_SMD", "D_SOD-523"), ("Resistor_SMD", "R_0603_1608Met
     _ns = open(f"{_fpdir}/{_lib}.pretty/{_name}.kicad_mod").read()
     _ns = _drop_blocks(_ns, r"(fp_line|fp_poly|fp_circle|fp_arc|fp_rect)", lambda b: '(layer "F.SilkS")' not in b)
     _ns = _ns.replace(f'(footprint "{_name}"', f'(footprint "{_name}_NoSilk"', 1)
+    if _name.startswith("PinSocket_1x03"):
+        _ns = _socket_h(_ns, SOCKETS_1X3[SOCKET_1X3][2])
     with open(f"{OUT}/{LIB}.pretty/{_name}_NoSilk.kicad_mod", "w") as f:
         f.write(_ns)
-# SW1: a 4.5 x 4.5 mm SMD tactile switch, 7 mm tall (XKB TS-1109S-C-H, JLC C318908), on JLC's own land
-# pattern (EasyEDA KEY-SMD_4P-L4.5-W4.5-P3.00-LS7.0: 1.9 x 1.2 mm pads at x +-3.544, y +-1.5). The two pads of
-# a row are joined inside the switch (JLC's pins 1-2 / 3-4); pressing joins the rows. Numbered here by row: 1
-# north, 2 south. KiCad has no model for it: its 6 x 6 mm PTS645 model, scaled to 4.5 x 4.5 x 7 mm, stands in.
+# J2: KiCad's 1x3 socket as it is (with its silkscreen), its model scaled to the socket's height
+_j2 = open(f"{_fpdir}/Connector_PinSocket_2.54mm.pretty/PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Right.kicad_mod").read()
+with open(f"{OUT}/{LIB}.pretty/PinSocket_1x03_P2.54mm_Vertical_SMD_Pin1Right.kicad_mod", "w") as f:
+    f.write(_socket_h(_j2, SOCKETS_1X3[SOCKET_1X3][2]))
+# JP3 (REV 2): KiCad's SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm with 0.9 x 0.9 mm pads (the tongue has
+# no room for 1.5 mm tall ones), the same 0.4 mm gap, joined by a 0.5 mm copper strip (cut it) under a mask slot; a
+# net tie, so DRC takes the strip as the jumper's own. A silkscreen frame round it and a tick at the strip (where to cut).
+_jp = """(footprint "SolderJumper-2_P1.3mm_Bridged_Pad0.9x0.9mm"
+\t(version 20241229)
+\t(generator "gen_lib.py")
+\t(layer "F.Cu")
+\t(descr "SMD solder jumper, 0.9 x 0.9 mm pads, 0.4 mm gap, bridged with a copper strip (cut to open); as KiCad's SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm, smaller pads")
+\t(tags "net tie solder jumper bridged")
+\t(property "Reference" "REF**" (at 0 -1.3 0) (layer "F.SilkS") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
+\t(property "Value" "SolderJumper-2_P1.3mm_Bridged_Pad0.9x0.9mm" (at 0 1.3 0) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))
+\t(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+\t(net_tie_pad_groups "1, 2")
+\t(fp_poly (pts (xy -0.25 -0.25) (xy 0.25 -0.25) (xy 0.25 0.25) (xy -0.25 0.25)) (stroke (width 0) (type solid)) (fill yes) (layer "F.Cu"))
+\t(fp_rect (start -0.2 -0.45) (end 0.2 0.45) (stroke (width 0) (type default)) (fill yes) (layer "F.Mask"))
+\t(fp_rect (start -1.4 -0.55) (end 1.4 0.55) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+\t(fp_rect (start -1.1 -0.45) (end 1.1 0.45) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+\t(fp_rect (start -1.3 -0.65) (end 1.3 0.65) (stroke (width 0.1) (type solid)) (fill no) (layer "F.SilkS"))
+\t(fp_line (start 0 0.65) (end 0 1.0) (stroke (width 0.1) (type solid)) (layer "F.SilkS"))
+\t(pad "1" smd rect (at -0.65 0) (size 0.9 0.9) (layers "F.Cu" "F.Mask"))
+\t(pad "2" smd rect (at 0.65 0) (size 0.9 0.9) (layers "F.Cu" "F.Mask"))
+)
+"""
+with open(f"{OUT}/{LIB}.pretty/SolderJumper-2_P1.3mm_Bridged_Pad0.9x0.9mm.kicad_mod", "w") as f:
+    f.write(_jp)
+# SW1 / SW2: a 5.1 x 5.1 mm SMD tactile switch, 1.5 mm tall (XKB TS-1187A-B-A-B, LCSC C318884, a JLC basic
+# part), flat since REV 2 (REV 1's 7 mm TS-1109S was in the iron's way and too tall). Pads and
+# courtyard as KiCad's SW_Push_1P1T_XKB_TS-1187A (1.0 x 0.75 mm pads at x +-3.0, y +-1.875). The two pads of a row
+# are joined inside the switch; pressing joins the rows. Numbered here by row: 1 north, 2 south. Silkscreen: the
+# body's south edge only (the Pico's pin labels end just above the north one) and the actuator. KiCad ships no
+# model for it: its 6 x 6 x 4.3 mm PTS645, scaled to 5.1 x 5.1 x 1.5 mm, stands in.
 _pads = "".join(
-    f'\t(pad "{n}" smd roundrect (at {x} {y}) (size 1.9 1.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.2))\n'
-    for n, y in (("1", -1.5), ("2", 1.5)) for x in (-3.544, 3.544))
-_sw = ('(footprint "SW_Push_4.5x4.5mm_H7mm_SMD_TS-1109S"\n\t(version 20241229)\n\t(generator "gen_lib.py")\n\t(layer "F.Cu")\n'
-       '\t(descr "XKB TS-1109S 4.5x4.5 mm SMD tactile switch, JLC land pattern (C318908)")\n\t(attr smd)\n'
-       '\t(property "Reference" "REF**" (at 0 -3.6 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n'
-       '\t(property "Value" "TS-1109S" (at 0 3.6 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n'
-       + "".join(f'\t(fp_line (start -2.25 {y}) (end 2.25 {y}) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))\n' for y in (2.35,))   # south edge only: the Pico's pin labels end just above the north one
-       + '\t(fp_circle (center 0 0) (end 1.25 0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS"))\n'
-       '\t(fp_rect (start -2.25 -2.25) (end 2.25 2.25) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
-       '\t(fp_rect (start -4.75 -2.6) (end 4.75 2.6) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
+    f'\t(pad "{n}" smd rect (at {x} {y}) (size 1 0.75) (layers "F.Cu" "F.Mask" "F.Paste"))\n'
+    for n, y in (("1", -1.875), ("2", 1.875)) for x in (-3.0, 3.0))
+_sw = ('(footprint "SW_Push_5.1x5.1mm_H1.5mm_SMD_TS-1187A"\n\t(version 20241229)\n\t(generator "gen_lib.py")\n\t(layer "F.Cu")\n'
+       '\t(descr "XKB TS-1187A-B-A-B 5.1x5.1x1.5 mm SMD tactile switch (LCSC C318884), pads as KiCad\'s SW_Push_1P1T_XKB_TS-1187A")\n\t(attr smd)\n'
+       '\t(property "Reference" "REF**" (at 0 -3.8 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n'
+       '\t(property "Value" "TS-1187A" (at 0 3.8 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n'
+       '\t(fp_line (start -2.4 2.75) (end 2.4 2.75) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))\n'
+       '\t(fp_circle (center 0 0) (end 1.0 0) (stroke (width 0.15) (type solid)) (fill no) (layer "F.SilkS"))\n'
+       '\t(fp_rect (start -2.55 -2.55) (end 2.55 2.55) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))\n'
+       '\t(fp_rect (start -3.75 -2.8) (end 3.75 2.8) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n'
        + _pads +
        '\t(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_PTS645Sx43SMTR92.step"\n'
-       '\t\t(offset (xyz 0 0 0)) (scale (xyz 0.75 0.75 1.63)) (rotate (xyz 0 0 0)))\n)\n')
-for _old in ("SW_Push_6x6mm_H7mm_SMD_TS-1102S",):
+       '\t\t(offset (xyz 0 0 0)) (scale (xyz 0.85 0.85 0.35)) (rotate (xyz 0 0 0)))\n)\n')
+for _old in ("SW_Push_6x6mm_H7mm_SMD_TS-1102S", "SW_Push_4.5x4.5mm_H7mm_SMD_TS-1109S"):
     try:
         os.remove(f"{OUT}/{LIB}.pretty/{_old}.kicad_mod")
     except FileNotFoundError:
         pass
-with open(f"{OUT}/{LIB}.pretty/SW_Push_4.5x4.5mm_H7mm_SMD_TS-1109S.kicad_mod", "w") as f:
+with open(f"{OUT}/{LIB}.pretty/SW_Push_5.1x5.1mm_H1.5mm_SMD_TS-1187A.kicad_mod", "w") as f:
     f.write(_sw)
 
 # --- L1, the 3.3 V buck's inductor: SMNR4020 (4.0 x 4.0 x 2.0 mm, LCSC C135262). Pads as JLC's own

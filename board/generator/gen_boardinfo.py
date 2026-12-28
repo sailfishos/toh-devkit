@@ -12,7 +12,7 @@ import json, os, re, sys
 import pcbnew
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import design
-from design import PARTS, CONN, LCSC, PICO_NORTH
+from design import PARTS, CONN, LCSC, PICO_NORTH, SOCKETS_1X10, SOCKET_1X10, SOCKETS_1X3, SOCKET_1X3
 
 pcb, out = sys.argv[1], sys.argv[2]
 board = pcbnew.LoadBoard(pcb)
@@ -52,12 +52,12 @@ PICO = {
 }
 # what the kit itself uses each GPIO for (everything else is free for the developer)
 KIT_USE = {
-    "GP19": "INT_DRV: Q1's gate, open-drain. Drive LOW = INT asserted; released (input, no pulls) = INT released: R26 holds "
-            "the gate high from U6's 3.3 V (on the phone's 5 V only). Never drive it HIGH: through R26 that back-feeds U6 / U5 and the phone's 5 V pin while its 5 V is off. "
+    "GP19": "INT_DRV: U8's enable and input (REV 2), push-pull. Drive HIGH = INT asserted, LOW = released; R26 4.7k holds it low "
+            "before the firmware runs. Firmware feature rev2 (REV 1 boards: Q1's gate, open-drain, LOW asserts). "
             "Assert INT only after the phone has allowed it (the template: command 0x06).",
     "GP20": "I2C0 SDA: the phone's TOH bus (the Pico is a target at 0x58; never a controller)",
     "GP21": "I2C0 SCL: the phone's TOH bus",
-    "GP28": "P5V_SENSE (ADC2): ~2.5 V while the phone supplies 5 V (R23/R24 10k/10k divider), 0 V on USB alone",
+    "GP28": "P5V_SENSE (ADC2): ~2.5 V while the phone supplies 5 V (R23/R24 4.7k/4.7k divider, below RP2350 erratum E9's ~8.2k), 0 V on USB alone",
     "GP16": "the board's button SW1 (see board_ui)",
     "GP18": "the board's LED D2 (see board_ui)",
 }
@@ -93,7 +93,9 @@ for ref in ("J1", "J2", "J3", "J5", "J6", "J7", "J4"):
         "part": {"J4": "two bare 2.2 x 1.8 mm pads, 3.3 mm apart (solder wires)",
                  "J3": "JST SM04B-SRSS-TB (Qwiic / STEMMA QT), 1.0 mm, side entry at the board's west edge",
                  "J1": "JST BM03B-SRSS-TB, Raspberry Pi's 3-pin debug connector (as on the Pico H): 1 SWCLK, 2 GND, 3 SWDIO, top entry; the Debug Probe's JST cable plugs in"}.get(
-                     ref, "HX PM2.54-1xNP TP H8.5-YQ, 2.54 mm SMD female socket, 8.5 mm tall, facing up"),
+                     ref, (f"{SOCKETS_1X10[SOCKET_1X10][2]}, 2.54 mm SMD female socket, {SOCKETS_1X10[SOCKET_1X10][3]:g} mm tall, facing up"
+                           if ref in ("J5", "J6") else
+                           f"{SOCKETS_1X3[SOCKET_1X3][1]}, 2.54 mm SMD female socket, {SOCKETS_1X3[SOCKET_1X3][2]:g} mm tall, facing up")),
         "lcsc": LCSC.get(ref),
         "assembled_by_jlc": ref in LCSC,
         "note": PARTS[ref][3].get("Note", "") + (" With JP1 / JP2 closed, pins 3 / 2 carry the phone's SDA / SCL." if ref == "J7" else ""),
@@ -138,7 +140,7 @@ pogo = [{"pin": int(k), "net": v, "at_mm": pad_at("J10", k)} for k, v in sorted(
 POGO_FN = {"CHG_IN": "phone's charging input (power INTO the phone): to J4, its path and GND return sized for 2 A; check JP2601 limits before feeding it",
            "GND": "ground", "TOH_ID": "ID resistor R20 10k 1% to GND: 8-bit addressed memory, 256-byte blocks",
            "TOH_INT": "interrupt to the phone: low by default (attach detection), high (max 1.8 V) = interrupt, only with the phone's permission. "
-                      "R21 2.7k from U6's 3.3 V (3V3_MEM) / R22 2.7k to GND (1.65 V), pulled low by Q1 unless GP19 asserts",
+                      "R22 2.7k to GND (low, also unpowered); U8 drives it to 1.65 V through R21 2.7k only while GP19 is high",
            "I2C_SCL": "I2C/I3C SCL, 3.3 V, phone is the controller, pull-ups on the phone",
            "I2C_SDA": "I2C/I3C SDA, 3.3 V, phone is the controller, pull-ups on the phone",
            "+5V": "5 V from the phone: as much as the phone allows (1 A today, a software limit; its hardware gives 2 A, which the board carries) (switched by the phone: on while it detects a cover, and afterwards while it keeps the cover powered)"}
@@ -150,7 +152,7 @@ info = {
     "schema": "toh-board-info/1",
     "generated_by": "board/generator/gen_boardinfo.py (from design.py and the routed board); do not edit. Paths in it are from the repository root",
     "board": {
-        "name": "The Other Half devkit", "working_name": "toh-pico2-dev2", "revision": "PICO-DEV2-1",
+        "name": "The Other Half devkit", "working_name": "toh-pico2-dev2", "revision": "PICO-DEV2-2", "board_rev": design.BOARD_REV,
         "description": "The Other Half (TOH) developer board for the Jolla Phone (2026, JP2601): a Raspberry Pi Pico 2 on a "
                        "PCB that screws onto the phone's back, with the phone's TOH interface, ID memory, ESD protection and female headers",
         "phone": "Jolla Phone (2026), JP2601 TOH interface (https://docs.sailfishos.org/Develop/Hardware/JP2601-TOH/)",
@@ -162,12 +164,12 @@ info = {
                    "use": {"MH": "M1.4 screw into the phone's insert", "TH": "JLC tooling hole (no screw)"}[f.GetReference()[:2]]}
                   for f in sorted(board.GetFootprints(), key=lambda f: f.GetReference())
                   if f.GetReference()[:2] in ("MH", "TH") and f.Pads()],
-        "thickness_mm": 1.0, "layers": 2,
+        "thickness_mm": 1.6, "layers": 2,
         "bottom_layer": "GND only on the main board (the phone's battery plate touches it); nothing may be added on the bottom",
-        "fixing": "two M1.4 x 3 mm screws, in the kit (3 mm at most: the board is 1.0 mm and the inserts 2 mm deep), through MH1 and MH2 into the phone's two "
+        "fixing": "two M1.4 screws, at most 3.6 mm long (the board is 1.6 mm and the inserts 2 mm deep), through MH1 and MH2 into the phone's two "
                   "bottom screw inserts; no cover in the kit (board/mech/ has a 3D-printable cover design to adapt)",
-        "height_limit_mm": "none without a cover; under the optional cover's plate (board/mech/): 3.8 mm, and the 8.5 mm headers "
-                           "poke through windows in it",
+        "height_limit_mm": "none without a cover; under the optional cover's plate (board/mech/): 3.8 mm; "
+                           f"the {SOCKETS_1X10[SOCKET_1X10][3]:g} mm sockets stand in windows in the plate (5 mm: flush with its top)",
     },
     "mcu": {
         "module": "Raspberry Pi Pico 2 (RP2350A, 4 MB flash, on-module 3.3 V buck regulator)",
@@ -181,20 +183,24 @@ info = {
     },
     "gpio": gpio,
     "user_interface": {
-        "button": {"ref": "SW1", "gpio": 16, "part": "XKB TS-1109S-C-H, 4.5 x 4.5 mm SMD tactile switch, 7 mm tall (LCSC C318908)",
-                   "at_mm": toh(fp("SW1").GetPosition()), "wiring": "GP16 to GND when pressed; no external pull-up"},
+        "button": {"ref": "SW1", "gpio": 16, "part": "XKB TS-1187A-B-A-B, 5.1 x 5.1 mm SMD tactile switch, 1.5 mm tall (LCSC C318884)",
+                   "at_mm": toh(fp("SW1").GetPosition()), "wiring": "GP16 to GND when pressed; no external pull-up",
+                   "cover": "with the optional printed cover: a plunger (board/mech/plungers.stl) in a 3.4 mm window in the cover's plate presses it"},
         "led": {"ref": "D2", "gpio": 18, "part": "red 0603 LED KT-0603R (LCSC C2286) with R25 1k",
-                "at_mm": toh(fp("D2").GetPosition()), "wiring": "GP18 -> R25 1k -> D2 -> GND: high = on"},
-        "reset": {"ref": "SW2", "pico_pin": 30, "net": "RUN", "part": "XKB TS-1109S-C-H (LCSC C318908), as SW1",
-                  "at_mm": toh(fp("SW2").GetPosition()), "wiring": "RUN to GND: restarts the Pico 2"},
-        "bootsel": {"where": "the Pico 2's own BOOTSEL button, on the module",
-                    "use": "hold BOOTSEL and tap reset (SW2) to restart into the USB bootloader"},
-        "pico_led": {"gpio": 25, "note": "on the module"},
+                "at_mm": toh(fp("D2").GetPosition()), "wiring": "GP18 -> R25 1k -> D2 -> GND: high = on",
+                "cover": "with the optional cover: seen through a 2 mm window in its plate"},
+        "reset": {"ref": "SW2", "pico_pin": 30, "net": "RUN", "part": "XKB TS-1187A-B-A-B (LCSC C318884), as SW1",
+                  "at_mm": toh(fp("SW2").GetPosition()), "wiring": "RUN to GND: restarts the Pico 2",
+                  "cover": "through a printed plunger in a 3.4 mm window, like SW1"},
+        "bootsel": {"where": "the Pico 2's own BOOTSEL button, on the module", "cover": "a 3.2 mm hole above its plunger "
+                    "(which sits under the plate): press it with a pen tip. Hold BOOTSEL and tap reset (SW2) to restart "
+                    "into the USB bootloader with the cover on"},
+        "pico_led": {"gpio": 25, "note": "on the module (hidden under the optional cover)"},
     },
     "headers": headers,
     "power": {
         "+5V": {"source": "phone, pogo pin 7", "max_current_a": "what the phone allows: 1.0 today", "board_rated_a": 2.0, "present_when": "the phone switches it on (GP28 tells)",
-                "where": "pogo pad 7; feeds D1 -> VSYS, U6 (TOH memory, Q1's gate and the INT pull-up), R23 (sense)"},
+                "where": "pogo pad 7; feeds D1 -> VSYS, U6 (TOH memory and U8, the INT driver), R23 (sense)"},
         "VSYS": {"source": "phone 5 V through D1 (SS34 Schottky, 3 A, ~0.3-0.45 V drop) or the Pico's USB VBUS (diode-OR'd on the module)",
                  "where": "J2 pin 3; Pico pin 39 (both labelled VSYS); U7's input", "note": "the Pico's USB can't feed the phone (D1)"},
         "+3V3": {"source": "U7 TLV62569 buck on the board, from VSYS (also without a Pico; on the phone's 5 V or the Pico's USB)",
@@ -221,9 +227,22 @@ info = {
             "phone_registration": "the phone's i2c-dev only reaches addresses listed under `devices:` in the cover's TOH config "
                                   "(/usr/share/tohd-1/tohs/<vendor>/<product>/*.yaml)",
             "header": "J3, Qwiic (1 GND, 2 3V3, 3 SDA, 4 SCL): Qwiic / STEMMA QT boards plug in, with or without the Pico (the phone is the bus controller; register their addresses in the TOH config)",
+            "test_pads": {
+                "TP1": {"net": "QW_SDA", "label": "SDA", "at_mm": toh(fp("TP1").GetPosition()), "use": "the Qwiic connector's SDA (J3 pin 3), its side of JP5"},
+                "TP2": {"net": "QW_SCL", "label": "SCL", "at_mm": toh(fp("TP2").GetPosition()), "use": "the Qwiic connector's SCL (J3 pin 4), its side of JP4"},
+                "TP3": {"net": "+3V3", "label": "3V3", "at_mm": toh(fp("TP3").GetPosition()), "use": "the board's 3.3 V (U7), as Qwiic pin 2 and J2: wire your own I2C board"},
+                "TP4": {"net": "GND", "label": "GND", "at_mm": toh(fp("TP4").GetPosition()), "use": "GND, beside TP3"},
+            },
             "solder_jumpers": {
                 "JP1": {"joins": ["I2C_SDA", "GP26"], "at_mm": toh(fp("JP1").GetPosition()), "default": "open"},
                 "JP2": {"joins": ["I2C_SCL", "GP27"], "at_mm": toh(fp("JP2").GetPosition()), "default": "open"},
+                "JP4": {"joins": ["I2C_SCL", "QW_SCL (J3 pin 4, TP2)"], "at_mm": toh(fp("JP4").GetPosition()), "default": "closed (bridged)"},
+                "JP5": {"joins": ["I2C_SDA", "QW_SDA (J3 pin 3, TP1)"], "at_mm": toh(fp("JP5").GetPosition()), "default": "closed (bridged)",
+                        "use": "cut both JP4 and JP5 to take the Qwiic connector off the phone's bus, then wire TP1 (SDA) / TP2 (SCL) to a Pico I2C pair: "
+                               "for Qwiic devices that need clock stretching (the phone can't), or to keep a breakout's pull-ups off the phone's bus. "
+                               "The Pico then needs pull-ups if the breakout has none. Solder across both to put them back"},
+                "JP3": {"joins": ["I2C_SDA", "MEM_SDA (U5, the TOH memory)"], "at_mm": toh(fp("JP3").GetPosition()), "default": "closed (bridged)",
+                        "use": "cut the copper strip between its pads to take the TOH memory off the phone's bus, e.g. to answer at 0x50 from the Pico. Cut-only: put it back with a short wire across its pads, not a blob of solder (U5's SCL / GND pins are 0.35 mm away)"},
                 "use": "close both (a blob of solder across each) to put the phone's SDA / SCL on J7 (pin 3 SDA, pin 2 SCL, pin 1 GND): "
                        "for a microcontroller wired to J7 instead of a Pico, or to give the Pico its second I2C block (I2C1: GP26 SDA, GP27 SCL) on the phone's bus",
                 "closed_rules": "GP26 / GP27 are then phone bus lines: open-drain only, internal pull-ups off, no ADC use; the same rules as GP20 / GP21 (docs/WARNINGS.md)",
@@ -233,18 +252,18 @@ info = {
             "esd": "one ESD5Z5.0 TVS per line on the pogo tongue: D3 INT, D4 SDA, D5 SCL, D6 +5V (about 80 pF each)",
         },
         "int": {
-            "pico_pin": "GP19 (pin 25) -> Q1 AO3400A gate",
-            "on_the_pogo_pin": "asserted = high (1.65 V, 1.60-1.70 V, from U6's 3.3 V through R21 2.7k / R22 2.7k; U6 runs on the phone's 5 V only; spec max 1.8 V); "
-                               "released = low (Q1 on)",
-            "from_the_pico": "open-drain: GP19 driven LOW asserts INT, GP19 released (input, no pulls) releases it; never drive it HIGH (through R26 it would back-feed U6 / U5 and the phone's 5 V pin)",
-            "default": "low (the spec's default): R26 10k from U6's 3.3 V (3V3_MEM) holds Q1's gate high as soon as the phone "
-                       "supplies 5 V (U6 follows its input up, so the gate rises with the 5 V), before the Pico runs, on an unflashed Pico and without one; with the phone's 5 V off, "
-                       "R21 / R22 pull INT low",
+            "pico_pin": "GP19 (pin 25) -> U8 SN74LVC1G126 enable and input (R26 4.7k pull-down)",
+            "on_the_pogo_pin": "asserted = high (1.65 V, 1.60-1.70 V: U8's output on U6's 3.3 V through R21 2.7k / R22 2.7k; U6 runs on the phone's 5 V only; spec max 1.8 V); "
+                               "released = low (R22 alone)",
+            "from_the_pico": "push-pull: GP19 HIGH asserts INT, LOW releases it (firmware feature rev2)",
+            "default": "low (the spec's default) in every state the Pico isn't asserting: unpowered (U8's output floats, R22 holds INT low, so the phone sees the attach), "
+                       "while the phone's 5 V ramps, and with the Pico absent, unflashed or unpowered (R26 holds U8's enable low)",
+            "rev1": "REV 1 had R21 from U6's 3.3 V with Q1 holding INT low: INT rose at every power-up until Q1 caught up (a spurious interrupt)",
             "permission": "JP2601: a TOH raises INT only once the phone allows it. The template asserts INT for a pending event "
                           "only after command 0x06 INT 1 and only while the phone supplies 5 V (GP28); toh-templated sends it",
-            "safety": "INT's high level comes only from the phone's 5 V: the Pico can't drive an unpowered phone's INT",
+            "safety": "INT's high level comes only from U8 on U6, which runs on the phone's 5 V: the Pico can't drive an unpowered phone's INT",
         },
-        "id": {"resistor": "R20 10k 1%", "meaning": "8-bit addressed memory with 256-byte blocks at 0x50"},
+        "id": {"resistor": "R20 10k 1%", "spare": "R30: an 0805 footprint in parallel, not fitted, for your own value (lift R20 first)", "meaning": "8-bit addressed memory with 256-byte blocks at 0x50"},
         "charging_input": {"pogo_pin": 1, "header": "J4 (GND, CHG)", "voltage_v": "5-9", "board_rated_a": 2.0, "phone_current": "not known yet (bring-up check)", "pi_flag": "set the descriptor's PI for a cover that feeds it (toh-template-ctl eeprom-image FILE power-input; the package installs toh-template-eeprom-pi.bin)", "warning": "power INTO the phone: never above 9 V, never from the phone's own 5 V (pin 7 / J2)"},
     },
     "software": {
